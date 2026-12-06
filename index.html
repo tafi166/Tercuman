@@ -146,6 +146,9 @@ img.fl{object-fit:cover;background:rgba(255,255,255,.25)}
 .chb i{font-style:normal;font-size:12.5px;font-weight:800;color:hsl(var(--h) 60% 42%);display:flex;align-items:center;gap:6px}.chb i .fl{width:18px;height:12px}
 .chb span{font-size:17px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.chb small{font-size:12.5px;opacity:.55}
 .chb.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--tr);color:#fff;cursor:default}
+.chb small.chos{display:flex;align-items:flex-start;gap:6px;opacity:1;color:light-dark(rgba(0,0,0,.55),rgba(255,255,255,.55))}
+.chsp{flex:none;width:26px;height:26px;margin:-3px 0 -3px -2px;border-radius:50%;display:grid;place-items:center;background:light-dark(#e6e8eb,#2f343a);color:light-dark(#1b1b1b,#eceff1)}
+.chsp svg{width:15px;height:15px}.chsp.on{background:var(--hot);color:#1b1b1b}
 .chb small.chfail{opacity:.8;color:#e0202f;font-weight:700}
 .chimg{display:block;max-width:100%;width:240px;max-height:300px;object-fit:cover;border-radius:12px;cursor:pointer}
 .chb.me .chimg{margin-bottom:2px}
@@ -820,8 +823,8 @@ function speak(text,l,onDone,safe){
  clearTimeout(relT);stopSpeak();const changed=audioMode('playback');
  /* a sound that must work right now (the greeting on a touch) uses the phone's voice until Google's voice has proven itself */
  if(safe&&!ttsOK){const seq=ttsSeq;speakingLang=l;render();devSpeak(text,l,()=>{if(seq!==ttsSeq)return;speakingLang=null;render();onDone&&onDone()});return}
- const seq=ttsSeq,done=()=>{if(seq!==ttsSeq)return;speakingLang=null;render();onDone&&onDone();if(relWanted){relWanted=false;releaseMic()}};
- speakingLang=l;render();
+ const seq=ttsSeq,done=()=>{if(seq!==ttsSeq)return;speakingLang=null;render();if(CH.oSpk){CH.oSpk=null;chRenderRoom()}onDone&&onDone();if(relWanted){relWanted=false;releaseMic()}};
+ speakingLang=l;render();if(CH.oSpk)chRenderRoom();
  const go=()=>{
   if(seq!==ttsSeq)return;
   if(navigator.onLine!==false&&(ttsBad<2||Date.now()-ttsBadAt>120e3)){
@@ -2022,7 +2025,7 @@ function chRenderRoom(){
   if(m.sys)return `<div class="chsys">${esc(fill(T[m.k]||m.k,m.vars))}</div>`;
   if(m.mine)return `<div class="chb me">${m.img?`<img class="chimg" src="${m.img}" alt="" data-v="${esc(m.id)}">`:''}${m.text?`<span>${esc(m.text)}</span>`:''}${m.back?`<small class="chback${m.warn?' warn':''}">${esc(T.backMe)} ${esc(m.back)}${m.warn?`<b>${esc(T.warn)}</b>`:''}</small>`:''}</div>`;
   const orig=m.lang!==ui;
-  return `<div class="chb" data-m="${esc(m.id)}" style="--h:${hue(m.from)}"><i>${esc(m.nick)} ${flagHTML(m.lang)}</i>${m.img?`<span class="chimgw${m.seen?'':' hid'}"><img class="chimg" src="${m.img}" alt="" data-v="${esc(m.id)}">${m.seen?'':`<b>${esc(T.chTapView)}</b>`}</span>`:''}${m.text?`<span>${m.my!=null?esc(m.my):DOTS}</span>`:''}${m.fail?`<small class="chfail">${esc(T.chTrFail)}</small>`:orig&&m.text&&m.my!=null?`<small>${esc(T.chOrig)} ${esc(m.text)}</small>`:''}</div>`}).join('');
+  return `<div class="chb" data-m="${esc(m.id)}" style="--h:${hue(m.from)}"><i>${esc(m.nick)} ${flagHTML(m.lang)}</i>${m.img?`<span class="chimgw${m.seen?'':' hid'}"><img class="chimg" src="${m.img}" alt="" data-v="${esc(m.id)}">${m.seen?'':`<b>${esc(T.chTapView)}</b>`}</span>`:''}${m.text?`<span>${m.my!=null?esc(m.my):DOTS}</span>`:''}${m.fail?`<small class="chfail">${esc(T.chTrFail)}</small>`:orig&&m.text&&m.my!=null?`<small class="chos"><button class="chsp${speakingLang===m.lang&&CH.oSpk===m.id?' on':''}" data-o="${esc(m.id)}" aria-label="${esc(T.chOrig)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button>${esc(T.chOrig)} ${esc(m.text)}</small>`:''}</div>`}).join('');
  const box=$('#chMsgs'),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80;box.innerHTML=h;if(atEnd)box.scrollTop=box.scrollHeight;
  const f=$('#chForm');f.hidden=R.pending||R.closed;$('#chIn').placeholder=T.chMsg;
  if(!$('#chPeople').hidden)chPeople(true);
@@ -2059,6 +2062,7 @@ CV().addEventListener('click',e=>{
   /* photos from others arrive blurred: the first tap shows it, the next opens it full screen */
   if(!m.seen){m.seen=true;chRenderRoom();return}
   $('#chViewI').src=m.img;const sv=$('#chViewS');sv.href=m.img;sv.textContent=L[myLang()].chSave;$('#chView').hidden=false;return}
+ const so=t.closest('.chsp');if(so&&CH.room){const m=CH.room.msgs.find(x=>x.id===so.dataset.o);if(m){unlock();CH.oSpk=m.id;speak(m.text,m.lang)}return}
  const b=t.closest('.chb[data-m]');if(b){const m=CH.room&&CH.room.msgs.find(x=>x.id===b.dataset.m);if(m&&m.fail){m.my=null;m.fail=false;chRenderRoom();chTrans(m)}else if(m&&m.my)speak(m.my,myLang());return}
 });
 $('#chFA').onchange=e=>{CH.filt.a=e.target.value;chRenderList()};
@@ -2084,7 +2088,7 @@ $('#chFile').onchange=async e=>{
 $('#chForm').onsubmit=e=>{e.preventDefault();const i=$('#chIn'),v=i.value;i.value='';chSend(v)};
 
 if(window.__test)window.__app={webTr,speak,state:()=>({live:!!live,rec:!!rec,nativeOK,dict:!!dict})};
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.0.1';
 $('#ver').textContent='v'+APP_VERSION;$('#cver').textContent='v'+APP_VERSION;$('#ver2').textContent='Sürüm '+APP_VERSION;if(voiceUsed)voiceNote(voiceUsed);
 function netState(){$('#net').hidden=navigator.onLine!==false}
 window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
