@@ -1,8 +1,8 @@
 {
-  "name": "Tercüman",
-  "short_name": "Tercüman",
-  "description": "Türkçe ile Macarca, İngilizce ve Almanca arasında yüz yüze sesli tercüman",
-  "lang": "tr",
+  "name": "TransChatter",
+  "short_name": "TransChatter",
+  "description": "Voice translator and anonymous chats in 42 languages",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
