@@ -385,6 +385,10 @@ button.ln{display:block;width:100%;text-align:start}
 .grow{display:flex;gap:8px}.grow input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid light-dark(#d9dce1,#2d3137);background:transparent;color:inherit}
 .grow button{padding:9px 14px;border-radius:10px;background:#1b1b1b;color:#fff;font-weight:800}
 #gState{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.gbb{margin-top:4px;padding:10px 12px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:800}
+#gBench{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}#gBench:empty{display:none}
+#gBench .bh{font-weight:800;font-size:14px;margin:8px 0 2px}#gBench .bs{padding:6px 0;border-top:1px solid light-dark(#e5e7ea,#2d3137)}
+#gBench .ok{color:#178a3a;font-weight:800}#gBench .mid{color:#b07500;font-weight:800}#gBench .no{color:#c62828;font-weight:800}
 .b.them.glv{opacity:.9}
 .pact[hidden],#srch[hidden],#pBack[hidden]{display:none!important}
 .pnote{font-size:13px;opacity:.65;text-align:center;margin:10px 0 0}
@@ -506,7 +510,7 @@ button.ln{display:block;width:100%;text-align:start}
  <div class="pact" id="pact" hidden><button id="pShare">Paylaş</button><button id="pCopy">Kopyala</button><button id="pDel">Sil</button></div>
  <p id="pst" aria-live="polite"></p>
  <div class="plist" id="plist"></div>
- <div class="gset" id="gset"><b>Google canlı çeviri</b><small>Yüz yüze konuşmada çeviri ve ses, Google Çeviri'deki canlı çeviri modeliyle yapılır: daha akıcı ve daha doğal. Ücretsiz anahtarı <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>'dan al ve buraya yapıştır. Anahtar sadece bu telefonda saklanır. Ücretsiz kullanımda Google konuşmaları ürünlerini geliştirmek için kullanabilir.</small><div class="grow"><input id="gKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı"><button id="gSave">Kaydet</button><button id="gTest">Test et</button></div><span id="gState"></span></div>
+ <div class="gset" id="gset"><b>Google canlı çeviri</b><small>Yüz yüze konuşmada çeviri ve ses, Google Çeviri'deki canlı çeviri modeliyle yapılır: daha akıcı ve daha doğal. Ücretsiz anahtarı <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>'dan al ve buraya yapıştır. Anahtar sadece bu telefonda saklanır. Ücretsiz kullanımda Google konuşmaları ürünlerini geliştirmek için kullanabilir.</small><div class="grow"><input id="gKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı"><button id="gSave">Kaydet</button><button id="gTest">Test et</button></div><span id="gState"></span><button id="gBenchB" class="gbb">Kalite testi: Google ile gerçek ses dene</button><div id="gBench"></div></div>
  <p class="pnote">Geçmiş sadece bu cihazda, bu tarayıcıda saklanır. Önemli bir konuşmayı Paylaş ile Notlar'a ya da kendinize gönderin. <span id="ver2"></span></p>
 </div>
 
@@ -1203,6 +1207,72 @@ async function glTest(){
  if(r===true){GL.fail=0;GL.err='';e.textContent='Çalışıyor. Yüz yüze konuşmada Google canlı çeviri kullanılacak.'}else bad(r);
 }
 $('#gTest').onclick=glTest;
+/* quality test: real Turkish and English sentences, spoken by Google's voice, are streamed to Google live
+   translation exactly like a microphone would (16 kHz, 100 ms pieces, real time); what Google heard,
+   what it translated and how fast are measured and shown, so tuning is based on numbers, not guesses */
+const BENCH=[['tr','en',['Merhaba, nasılsınız?','Bu akşam yemekte ne yemek istersin?','Otel odamın anahtarını kaybettim, bana yardım edebilir misiniz?','Hesabı ayrı ayrı ödeyebilir miyiz?']],
+ ['en','tr',['Where is the nearest pharmacy?','I would like to book a table for two at eight o\'clock.','Could you speak a little more slowly, please?']]];
+const bWords=t=>String(t||'').toLocaleLowerCase('tr').normalize('NFC').replace(/[^\p{L}\p{N}\s']/gu,' ').split(/\s+/).filter(Boolean);
+const bF1=(a,b)=>{const x=bWords(a),y=bWords(b);if(!x.length||!y.length)return 0;const c={};y.forEach(w=>c[w]=(c[w]||0)+1);let h=0;x.forEach(w=>{if(c[w]>0){c[w]--;h++}});const p=h/x.length,r=h/y.length;return p+r?2*p*r/(p+r):0};
+const bCls=v=>v>=.8?'ok':v>=.5?'mid':'no';
+async function bClip(text,l){
+ const r=await fetch(ttsGapi(text,l),{referrerPolicy:'no-referrer'});if(!r.ok)throw new Error('ses '+r.status);
+ const oc=new OfflineAudioContext(1,16000,16000),b=await oc.decodeAudioData(await r.arrayBuffer());
+ const f=b.getChannelData(0),o=new Int16Array(f.length);for(let i=0;i<f.length;i++){const v=Math.max(-1,Math.min(1,f[i]));o[i]=v<0?v*32768:v*32767}return o;
+}
+async function bRun(src,tgt,texts,clips,note){
+ const ws=new WebSocket(glUrl()),ev=[],marks=[];
+ await new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('Google cevap vermedi')),10000);
+  ws.onopen=()=>ws.send(JSON.stringify(glSetup(tgt)));
+  ws.onclose=e=>{clearTimeout(t);rej(new Error((e.reason||'bağlantı kapandı')+' [kod '+e.code+']'))};
+  ws.onmessage=async e=>{let s=e.data;if(s instanceof Blob)s=await s.text();let o;try{o=JSON.parse(s)}catch(_){return}
+   if(o.setupComplete){clearTimeout(t);res();return}
+   const sc=o.serverContent,now=performance.now();if(!sc)return;
+   if(sc.inputTranscription&&sc.inputTranscription.text)ev.push({t:now,k:'in',x:sc.inputTranscription.text,l:sc.inputTranscription.languageCode||''});
+   if(sc.outputTranscription&&sc.outputTranscription.text)ev.push({t:now,k:'out',x:sc.outputTranscription.text});
+   if(sc.modelTurn&&sc.modelTurn.parts)for(const p of sc.modelTurn.parts)if(p.inlineData&&p.inlineData.data){ev.push({t:now,k:'au',d:p.inlineData.data.length*3/4/2/24000});glPlay(p.inlineData.data)}};
+ });
+ ws.onclose=null;GL.pt=0;
+ /* the timeline: each sentence, then three seconds of silence, sent at the pace of real speech */
+ const send=a=>ws.readyState===1&&ws.send(JSON.stringify({realtimeInput:{audio:{data:ab64(a.buffer),mimeType:'audio/pcm;rate=16000'}}}));
+ const zero=new Int16Array(1600),t0=performance.now();let k=0;
+ const plan=[];clips.forEach((c,i)=>{plan.push({mark:i});for(let j=0;j<c.length;j+=1600){const p=new Int16Array(1600);p.set(c.subarray(j,j+1600));plan.push({a:p})}plan.push({end:i});for(let j=0;j<30;j++)plan.push({a:zero})});
+ for(const step of plan){
+  if('mark' in step){marks[step.mark]={s:performance.now()};note(texts[step.mark]);continue}
+  if('end' in step){marks[step.end].e=performance.now();continue}
+  const due=t0+k*100;k++;const w=due-performance.now();if(w>0)await new Promise(r=>setTimeout(r,w));send(step.a);
+ }
+ await new Promise(r=>setTimeout(r,1500));try{ws.close()}catch(e){}
+ return texts.map((text,i)=>{const a=marks[i].s,b=i+1<marks.length?marks[i+1].s:Infinity,e=ev.filter(x=>x.t>=a&&x.t<b);
+  const heard=e.filter(x=>x.k==='in').map(x=>x.x).join('').trim(),out=e.filter(x=>x.k==='out').map(x=>x.x).join('').trim(),au=e.filter(x=>x.k==='au');
+  const langs=[...new Set(e.filter(x=>x.k==='in'&&x.l).map(x=>x.l))].join(',');
+  return{text,heard,out,langs,first:au.length?(au[0].t-a)/1000:null,last:au.length?(au[au.length-1].t-marks[i].e)/1000:null,secs:au.reduce((s,x)=>s+x.d,0)}});
+}
+async function glBench(){
+ const box=$('#gBench'),btn=$('#gBenchB');if(!GL.key){box.textContent='Önce anahtarı kaydet.';return}
+ if(live){box.textContent='Önce konuşmayı bitir.';return}
+ btn.disabled=true;acMake();try{AC.resume()}catch(e){}
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const all=[];let html='';
+ try{
+  for(const [src,tgt,texts] of BENCH){
+   box.textContent='Sesler hazırlanıyor ('+(src==='tr'?'Türkçe':'İngilizce')+')…';
+   const clips=[];for(const t of texts)clips.push(await bClip(t,src));
+   const res=await bRun(src,tgt,texts,clips,t=>{box.textContent='Google dinliyor: '+t});
+   box.textContent='Google Çeviri ile karşılaştırılıyor…';
+   for(const r of res){r.ref=await webTr(r.text,src,tgt).catch(()=>'');r.hAcc=bF1(r.heard,r.text);r.oAcc=r.ref?bF1(r.out,r.ref):null;r.src=src;r.tgt=tgt;all.push(r)}
+  }
+  const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,pc=v=>v==null?'?':Math.round(v*100)+'%',sec=v=>v==null?'yok':v.toFixed(1)+' sn';
+  const h=avg(all.map(r=>r.hAcc)),o=avg(all.filter(r=>r.oAcc!=null).map(r=>r.oAcc)),f=avg(all.filter(r=>r.first!=null).map(r=>r.first)),z=avg(all.filter(r=>r.last!=null).map(r=>r.last)),miss=all.filter(r=>!r.secs).length;
+  html+='<div class="bh">Sonuç</div>Doğru duyma: <span class="'+bCls(h)+'">'+pc(h)+'</span> · Google Çeviri ile benzerlik: <span class="'+bCls(o||0)+'">'+pc(o)+'</span><br>Konuşma başlayınca ilk ses: '+sec(f)+' · Cümle bitince son ses: '+sec(z)+(miss?' · <span class="no">'+miss+' cümle sessiz kaldı</span>':'');
+  for(const r of all)html+='<div class="bs"><b>'+esc(r.text)+'</b><br>Duyulan: <span class="'+bCls(r.hAcc)+'">'+esc(r.heard||'(hiçbir şey)')+'</span>'+(r.langs?' ['+esc(r.langs)+']':'')+'<br>Çeviri: '+esc(r.out||'(yok)')+'<br>Google Çeviri: '+esc(r.ref||'?')+'<br>İlk ses '+sec(r.first)+' · son ses '+sec(r.last)+'</div>';
+  box.innerHTML=html+'<button class="gbb" id="gBenchC">Sonuçları kopyala</button>';
+  $('#gBenchC').onclick=()=>{const t=box.innerText.replace(/Sonuçları kopyala\s*$/,'').trim();try{navigator.clipboard.writeText(t).then(()=>{$('#gBenchC').textContent='Kopyalandı, sohbete yapıştırabilirsin'})}catch(e){}};
+  if(window.__test)window.__bench=all;
+ }catch(e){box.textContent='Test yapılamadı: '+glWhy(e.message||String(e))}
+ btn.disabled=false;
+}
+$('#gBenchB').onclick=glBench;
 $('#gKey').onfocus=e=>{if(e.target.value.startsWith('••'))e.target.value=''};
 gState();
 let endT=0;$('#bEnd').onclick=function(){
@@ -2260,7 +2330,7 @@ $('#chFile').onchange=async e=>{
 $('#chForm').onsubmit=e=>{e.preventDefault();const i=$('#chIn'),v=i.value;i.value='';chSend(v)};
 
 if(window.__test)window.__app={CH,chReconnect,webTr,speak,state:()=>({live:!!live,rec:!!rec,nativeOK,dict:!!dict})};
-const APP_VERSION='2.1.3';
+const APP_VERSION='2.1.4';
 $('#ver').textContent='v'+APP_VERSION;$('#cver').textContent='v'+APP_VERSION;$('#ver2').textContent='Sürüm '+APP_VERSION;if(voiceUsed)voiceNote(voiceUsed);
 function netState(){$('#net').hidden=navigator.onLine!==false}
 window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
