@@ -107,6 +107,55 @@ img.fl{object-fit:cover;background:rgba(255,255,255,.25)}
 .ldd .ldef{display:block;width:100%;margin:2px 0 6px;padding:12px;border-radius:12px;background:#ffd23f;color:#1b1b1b;font-weight:800;font-size:15px;text-align:center}
 .dfl{flex-basis:100%;display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;font-size:15px;margin-top:4px}
 .dfl select{font:inherit;font-size:16px;font-weight:700;padding:10px 14px;border-radius:999px;border:0;background:#fff;color:#1b1b1b;max-width:62vw}
+.chat{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:light-dark(#f2f3f5,#121417);color:light-dark(#1b1b1b,#eceff1);padding-bottom:env(safe-area-inset-bottom)}
+.chat [hidden],.chat[hidden]{display:none!important}
+.chh{display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top)) 10px 8px;background:var(--tr);color:#fff;flex:none}
+.chh b{flex:1;min-width:0;font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+.chi{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;flex:none}
+.chi svg{width:24px;height:24px}
+#chPpl{display:flex;width:auto;padding:0 10px;gap:5px;font-weight:800}
+#chSay:not(.on){opacity:.5}
+.chex{height:38px;padding:0 14px;border-radius:999px;background:#fff;color:var(--tr);font-weight:800;font-size:15px;flex:none}
+.choff,.chflash{margin:8px 12px 0;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;background:#ffd23f;color:#1b1b1b;flex:none}
+.chlist{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chnick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;opacity:.9}
+.chnick input,.chnew input,.chform input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid light-dark(#d9dce1,#2d3137);background:light-dark(#fff,#1d2024);color:inherit}
+.chmove{display:flex;align-items:center;gap:12px;text-align:start;padding:14px;border-radius:16px;background:var(--tr);color:#fff}
+.chmove svg{width:28px;height:28px;flex:none}.chmove span{display:flex;flex-direction:column;gap:2px}.chmove b{font-size:17px}.chmove small{font-size:13px;opacity:.85}
+.chnewb{padding:13px;border-radius:14px;background:light-dark(#1b1b1b,#eceff1);color:light-dark(#fff,#121417);font-weight:800;font-size:16px}
+.chnew{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:light-dark(#fff,#1d2024)}
+.chnew label,.chfilt label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;opacity:.9;min-width:0;flex:1}
+.chat select{font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid light-dark(#d9dce1,#2d3137);background:light-dark(#fff,#1d2024);color:inherit;width:100%;min-width:0}
+.chnew>button{padding:12px;border-radius:12px;background:var(--tr);color:#fff;font-weight:800}
+.chfilt{display:flex;align-items:flex-end;gap:8px;margin-top:4px}.chfilt .arr{padding-bottom:11px;font-weight:800;opacity:.6}
+.chrooms{display:flex;flex-direction:column;gap:8px}
+.chr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:light-dark(#fff,#1d2024);color:inherit;text-align:start;width:100%}
+.chr.mine{outline:2px solid var(--tr)}
+.chf{display:flex;flex-direction:column;gap:3px;flex:none}.chf .fl{width:28px;height:19px}
+.chm{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.chm b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chm small{font-size:13px;opacity:.65}
+.chn{display:inline-flex;align-items:center;gap:2px;vertical-align:-2px}.chn svg{width:14px;height:14px}
+.chr>svg{width:22px;height:22px;opacity:.4;flex:none}
+.chnone{text-align:center;opacity:.6;padding:24px 12px;font-size:15px}
+.chroom{flex:1;display:flex;flex-direction:column;min-height:0}
+.chreqs{display:flex;flex-direction:column;gap:6px;padding:8px 12px 0;flex:none}
+.chq{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:#ffd23f;color:#1b1b1b;font-weight:700;font-size:14px}
+.chq span{flex:1;min-width:0}.chq .fl{width:26px;height:18px;flex:none}
+.chq button{padding:8px 11px;border-radius:999px;font-weight:800;font-size:13px}.chok{background:#1b1b1b;color:#fff}.chno{background:rgba(0,0,0,.1);color:#1b1b1b}
+.chmsgs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;gap:8px}
+.chb{align-self:flex-start;max-width:84%;padding:9px 13px;border-radius:18px 18px 18px 6px;background:light-dark(#fff,#1d2024);display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.chb i{font-style:normal;font-size:12.5px;font-weight:800;color:hsl(var(--h) 60% 42%);display:flex;align-items:center;gap:6px}.chb i .fl{width:18px;height:12px}
+.chb span{font-size:17px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.chb small{font-size:12.5px;opacity:.55}
+.chb.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--tr);color:#fff;cursor:default}
+.chsys{align-self:center;text-align:center;font-size:13px;opacity:.6;padding:2px 10px;max-width:90%}.chsys.wait{opacity:.85;font-size:15px;padding:30px 10px}
+.chform{display:flex;gap:8px;padding:8px 10px;border-top:1px solid light-dark(#e3e5e8,#24282d);background:light-dark(#fff,#181b1f);flex:none}
+.chmic,.chsend{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:light-dark(#eef0f2,#2a2e34);color:inherit}
+.chsend{background:var(--tr);color:#fff}.chmic svg,.chsend svg{width:24px;height:24px}
+.chmic.on{background:var(--hot);color:#1b1b1b;animation:hotp 1.3s ease-out infinite}
+.chpeople{position:absolute;left:10px;right:10px;top:calc(max(8px,env(safe-area-inset-top)) + 54px);max-height:65vh;overflow:auto;z-index:2;background:light-dark(#fff,#1d2024);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:8px}
+.chpp{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 10px;font-size:16px}.chpx{width:36px;height:36px;border-radius:50%;font-size:22px;background:light-dark(#eef0f2,#2a2e34);color:inherit}
+.chpr{display:flex;align-items:center;gap:10px;padding:9px 8px;border-top:1px solid light-dark(#eef0f2,#2a2e34)}.chpr .fl{width:26px;height:18px;flex:none}
+.chpr span{flex:1;min-width:0;display:flex;flex-direction:column}.chpr small{font-size:12.5px;opacity:.6}
+.chpr button{padding:7px 10px;border-radius:999px;font-size:13px;font-weight:700;background:light-dark(#eef0f2,#2a2e34);color:inherit}.chpr .kick{background:#e0202f;color:#fff}
 .gjoin{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:var(--far);color:#fff}
 .gjoin[hidden]{display:none}
 .gjoin .fl{width:64px;height:43px;border-radius:6px}
@@ -361,6 +410,7 @@ button.ln{display:block;width:100%;text-align:start}
   <button id="bClr" title="Yeni konuşma (iki kez dokun). Eskisi geçmişe kaydedilir." aria-label="Yeni konuşma"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H7l-3 3V4Zm7 3v2H9v2h2v2h2v-2h2V9h-2V7h-2Z"/></svg></button>
   <button id="bShare" hidden title="Yakındaki iPhone'a gönder: telefonları yan yana tut" aria-label="Sohbet linkini yakındaki iPhone'a gönder"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 7.5 6.5l1.4 1.4L11 5.8V15h2V5.8l2.1 2.1 1.4-1.4L12 2ZM5 10v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10h-3v2h1v8H7v-8h1v-2H5Z"/></svg></button>
   <button id="bEnd" class="endb" title="Sohbeti bitir (iki kez dokun). Karşı tarafın linki kapanır." aria-label="Sohbeti bitir">Bitir</button>
+  <button id="bChat" title="Sohbetler" aria-label="Sohbetler"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Zm3 5v2h10V9H7Zm0 4v2h7v-2H7Z"/></svg></button>
   <button id="bHist" title="Konuşma geçmişi" aria-label="Konuşma geçmişi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9L8.8 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3Zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12Z"/></svg></button>
  </nav>
 
@@ -380,6 +430,24 @@ button.ln{display:block;width:100%;text-align:start}
  </section>
 </div>
 
+<section class="chat" id="chat" hidden>
+ <header class="chh"><button id="chBack" class="chi" aria-label="Geri" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button><button id="chX" class="chi" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button><b id="chTitle"></b><button id="chSay" class="chi" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button><button id="chPpl" class="chi" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13Zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5Z"/></svg><span id="chPplN"></span></button><button id="chExit" class="chex" hidden></button></header>
+ <div class="choff" id="chOff" hidden></div><div class="chflash" id="chFlash" hidden></div>
+ <div id="chList" class="chlist">
+  <label class="chnick"><span id="chNickL"></span><input id="chNick" maxlength="24" autocomplete="off" enterkeyhint="done"></label>
+  <button class="chmove" id="chMoveC" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 6 10h4v6h4v-6h4l-6-6Zm-7 14v2h14v-2H5Z"/></svg><span><b id="chMoveT"></b><small id="chMoveS"></small></span></button>
+  <button class="chnewb" id="chNewB"></button>
+  <form id="chNewF" class="chnew" hidden><input id="chNewTopic" maxlength="60" autocomplete="off"><label><span id="chNewToL"></span><select id="chNewTo"></select></label><button id="chNewGo"></button></form>
+  <div class="chfilt"><label><span id="chFromL"></span><select id="chFA"></select></label><span class="arr">⇄</span><label><span id="chToL"></span><select id="chFB"></select></label></div>
+  <div id="chRooms" class="chrooms"></div>
+ </div>
+ <div id="chRoom" class="chroom" hidden>
+  <div id="chReqs" class="chreqs"></div>
+  <div id="chMsgs" class="chmsgs" aria-live="polite"></div>
+  <form id="chForm" class="chform"><button type="button" id="chMic" class="chmic" aria-label="Mikrofon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button><input id="chIn" maxlength="500" autocomplete="off" enterkeyhint="send"><button class="chsend" aria-label="Gönder"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg></button></form>
+ </div>
+ <div id="chPeople" class="chpeople" hidden></div>
+</section>
 <div class="gjoin" id="gend" hidden><span class="flw" id="geF"></span><b id="geT"></b><button id="geB" hidden></button></div>
 <div class="gjoin" id="gjoin" hidden><span class="flw" id="gjF"></span><b id="gjT"></b><p id="gjN"></p><button id="gjB"></button></div>
 
@@ -447,21 +515,25 @@ const EN={leftMe:'You left the conversation.',micfail:"The microphone didn't sta
  empty:'Tap anywhere on this side and speak. Your partner will hear the translation in their language.',err:"Couldn't translate. Please try again.",hint:"No microphone? Tap the text box and use your keyboard's microphone.",kbd:'Use the keyboard mic ↓',
  wait:'Waiting for the connection…',endB:'End',endSure:'Sure?',endDone:'The conversation has ended. The old QR code no longer works.',left:'The other person left the conversation.',backMe:'Sent:',warnMe:' The meaning may have changed. Tap your message to fix it.',peerOn:'The other person is connected',cancel:'Cancel',fixTr:'Fix and translate',
  welcome:'Welcome!',welcomeN:'Welcome, {n}!',go:'Tap to continue',askT:'Let me greet you by name. What is your name?',nameP:'Your name',start:'Start',chg:'Change name and language',defL:'Your language',makeDef:'Make this my default language',isDef:'Default',defSet:'Default language saved.',langNoMic:'Voice input is not available for this language. Please type.',
- wel0:'Good morning',wel1:'Good afternoon',wel2:'Good evening'};
+ wel0:'Good morning',wel1:'Good afternoon',wel2:'Good evening',
+ chats:"Chats",chNew:"Start a new chat",chMove:"Move this conversation to chats",chMoveSub:"{a} ⇄ {b} · others can ask to join",chFrom:"From",chTo:"To",chAny:"All languages",chNone:"No open chats in these languages. Start the first one!",chPeople:"{n} people",chTopic:"Topic (optional)",chTalkTo:"Language you want to talk with",chStart:"Start",chNick:"Your name in chats",chWait:"Waiting for {n} to let you in…",chDenied:"Your request was not accepted.",chNoAns:"No answer. Try another chat.",chJoined:"You joined the chat.",chWants:"{n} ({l}) wants to join",chAccept:"Let in",chReject:"Decline",chJoinedX:"{n} joined",chLeftX:"{n} left",chKickedX:"{n} was removed",chKickedMe:"You were removed from this chat.",chClosed:"This chat has ended.",chEnd:"End",chLeave:"Leave",chMsg:"Write a message…",chMembers:"People in this chat",chMute:"Mute",chUnmute:"Unmute",chKick:"Remove",chYou:"you",chHost:"started it",chOff:"Cannot reach the chat server",chSay:"Read messages aloud",chOrig:"Original:",chHostGone:"The person who started this chat has left.",chCreated:"Chat opened. Others can see it in the list and ask to join.",chMine:"yours",chMuted:"Muted"};
 const HAND={
  hu:{leftMe:'Kilépett a beszélgetésből.',micfail:'A mikrofon nem indult el, koppintson újra.',quiet:'Nem hallottam semmit, koppintson újra.',perm:'A mikrofon nincs engedélyezve. Írjon inkább lent.',ended:'A beszélgetés véget ért. Köszönjük!',leave:'Kilépés',leaveSure:'Biztosan kilép? Koppintson újra.',qr:'Olvassa be, és beszéljen a saját telefonjáról',qrT:'Olvassa be a telefonja kamerájával, és a beszélgetést a saját telefonján folytathatja.',on:'Telefonja csatlakozott',inv:'{n} meghívta Önt a beszélgetésbe',join:'Csatlakozás',jn:'Amit mond, lefordítjuk {n} számára, és amit {n} mond, azt az Ön nyelvén hallja.',conn:'Kapcsolódva',lost:'Nincs kapcsolat',back:'Visszafordítva:',warn:' Lehet, hogy a jelentés megváltozott.',off:'Nincs internetkapcsolat, a fordítás nem sikerült.',tap:'Koppintson bárhova',pill:'Beszéljen',w:['KOPPINTS','BESZÉLJ'],tip:'Ha válaszolni szeretne, koppintson a saját oldalán a mikrofonra, és beszéljen.',listen:'Hallgatom…',stop:'Kész',work:'Fordítás…',ph:'Írjon ide…',send:'Küldés',
   empty:'Koppintson bárhova ezen a felén, és beszéljen. A partnere a saját nyelvén hallja a fordítást.',err:'Nem sikerült lefordítani. Próbálja újra.',hint:'Nincs mikrofon? Koppintson a mezőbe, és használja a billentyűzet mikrofonját.',kbd:'Billentyűzet mikrofonja ↓',
   wait:'Kapcsolódásra vár…',endB:'Befejezés',endSure:'Biztos?',endDone:'A beszélgetés véget ért. A régi QR-kód már nem működik.',left:'A másik fél kilépett a beszélgetésből.',backMe:'Átküldve:',warnMe:' Lehet, hogy a jelentés megváltozott, koppints az üzenetedre a javításhoz.',peerOn:'A másik fél csatlakozott',cancel:'Mégse',fixTr:'Javítás és fordítás',
-  welcome:'Üdvözöllek!',welcomeN:'Üdvözöllek, {n}!',go:'Koppints a folytatáshoz',askT:'Hadd köszöntselek a neveden. Hogy hívnak?',nameP:'A neved',start:'Kezdés',chg:'Név és nyelv módosítása',defL:'A nyelved',makeDef:'Legyen ez az alapértelmezett nyelvem',isDef:'Alapértelmezett',defSet:'Az alapértelmezett nyelv elmentve.',langNoMic:'Ezen a nyelven nincs hangfelismerés, kérlek, írj.',wel0:'Jó reggelt',wel1:'Jó napot',wel2:'Jó estét'},
+  welcome:'Üdvözöllek!',welcomeN:'Üdvözöllek, {n}!',go:'Koppints a folytatáshoz',askT:'Hadd köszöntselek a neveden. Hogy hívnak?',nameP:'A neved',start:'Kezdés',chg:'Név és nyelv módosítása',defL:'A nyelved',makeDef:'Legyen ez az alapértelmezett nyelvem',isDef:'Alapértelmezett',defSet:'Az alapértelmezett nyelv elmentve.',langNoMic:'Ezen a nyelven nincs hangfelismerés, kérlek, írj.',wel0:'Jó reggelt',wel1:'Jó napot',wel2:'Jó estét',
+  chats:"Csevegések",chNew:"Új csevegés indítása",chMove:"Ez a beszélgetés kerüljön a csevegések közé",chMoveSub:"{a} ⇄ {b} · mások csatlakozást kérhetnek",chFrom:"Honnan",chTo:"Hová",chAny:"Minden nyelv",chNone:"Ezeken a nyelveken nincs nyitott csevegés. Indítsd el az elsőt!",chPeople:"{n} fő",chTopic:"Téma (nem kötelező)",chTalkTo:"A nyelv, amelyen beszélgetni szeretnél",chStart:"Indítás",chNick:"A neved a csevegésekben",chWait:"Várakozás, hogy {n} beengedjen…",chDenied:"A kérésedet nem fogadták el.",chNoAns:"Nem jött válasz. Próbálj egy másik csevegést.",chJoined:"Csatlakoztál a csevegéshez.",chWants:"{n} ({l}) csatlakozni szeretne",chAccept:"Beengedés",chReject:"Elutasítás",chJoinedX:"{n} csatlakozott",chLeftX:"{n} kilépett",chKickedX:"{n} el lett távolítva",chKickedMe:"Eltávolítottak ebből a csevegésből.",chClosed:"Ez a csevegés véget ért.",chEnd:"Befejezés",chLeave:"Kilépés",chMsg:"Írj egy üzenetet…",chMembers:"A csevegés résztvevői",chMute:"Némítás",chUnmute:"Némítás feloldása",chKick:"Eltávolítás",chYou:"te",chHost:"indította",chOff:"Nem érhető el a csevegőszerver",chSay:"Üzenetek felolvasása",chOrig:"Eredeti:",chHostGone:"A csevegést indító személy kilépett.",chCreated:"A csevegés megnyílt. Mások látják a listában, és csatlakozást kérhetnek.",chMine:"tiéd",chMuted:"Némítva"},
  en:{w:['TAP','TALK']},
  de:{leftMe:'Sie haben das Gespräch verlassen.',micfail:'Das Mikrofon ist nicht gestartet, bitte erneut tippen.',quiet:'Ich habe nichts gehört, bitte erneut tippen.',perm:'Das Mikrofon ist nicht erlaubt. Bitte unten schreiben.',ended:'Das Gespräch wurde beendet. Vielen Dank!',leave:'Verlassen',leaveSure:'Wirklich verlassen? Bitte erneut tippen.',qr:'Scannen und vom eigenen Handy sprechen',qrT:'Scannen Sie den Code mit Ihrer Handykamera, um das Gespräch auf Ihrem eigenen Handy fortzusetzen.',on:'Ihr Handy ist verbunden',inv:'{n} hat Sie zum Gespräch eingeladen',join:'Beitreten',jn:'Was Sie sagen, wird für {n} übersetzt, und was {n} sagt, hören Sie in Ihrer Sprache.',conn:'Verbunden',lost:'Keine Verbindung',back:'Rückübersetzt:',warn:' Die Bedeutung hat sich vielleicht verändert.',off:'Keine Internetverbindung, Übersetzung nicht möglich.',tap:'Irgendwo tippen',pill:'Sprechen',w:['TIPPEN','SPRECHEN'],tip:'Zum Antworten tippen Sie auf das Mikrofon auf Ihrer Seite und sprechen Sie.',listen:'Ich höre zu…',stop:'Fertig',work:'Übersetze…',ph:'Hier schreiben…',send:'Senden',
   empty:'Tippen Sie irgendwo auf diese Seite und sprechen Sie. Ihr Gegenüber hört die Übersetzung in seiner Sprache.',err:'Übersetzung fehlgeschlagen. Bitte erneut versuchen.',hint:'Kein Mikrofon? Tippen Sie ins Textfeld und nutzen Sie das Mikrofon der Tastatur.',kbd:'Mikrofon der Tastatur ↓',
   wait:'Warte auf Verbindung…',endB:'Beenden',endSure:'Sicher?',endDone:'Gespräch beendet. Der alte QR-Code funktioniert nicht mehr.',left:'Die andere Person hat das Gespräch verlassen.',backMe:'Gesendet:',warnMe:' Die Bedeutung hat sich vielleicht verändert. Tippe auf deine Nachricht, um sie zu korrigieren.',peerOn:'Die andere Person ist verbunden',cancel:'Abbrechen',fixTr:'Korrigieren und übersetzen',
-  welcome:'Willkommen!',welcomeN:'Willkommen, {n}!',go:'Zum Fortfahren tippen',askT:'Ich möchte dich mit deinem Namen begrüßen. Wie heißt du?',nameP:'Dein Name',start:'Los',chg:'Name und Sprache ändern',defL:'Deine Sprache',makeDef:'Als meine Standardsprache festlegen',isDef:'Standard',defSet:'Standardsprache gespeichert.',langNoMic:'Für diese Sprache gibt es keine Spracheingabe. Bitte schreib.',wel0:'Guten Morgen',wel1:'Guten Tag',wel2:'Guten Abend'},
+  welcome:'Willkommen!',welcomeN:'Willkommen, {n}!',go:'Zum Fortfahren tippen',askT:'Ich möchte dich mit deinem Namen begrüßen. Wie heißt du?',nameP:'Dein Name',start:'Los',chg:'Name und Sprache ändern',defL:'Deine Sprache',makeDef:'Als meine Standardsprache festlegen',isDef:'Standard',defSet:'Standardsprache gespeichert.',langNoMic:'Für diese Sprache gibt es keine Spracheingabe. Bitte schreib.',wel0:'Guten Morgen',wel1:'Guten Tag',wel2:'Guten Abend',
+  chats:"Chats",chNew:"Neuen Chat starten",chMove:"Dieses Gespräch in die Chats verschieben",chMoveSub:"{a} ⇄ {b} · andere können um Beitritt bitten",chFrom:"Von",chTo:"Nach",chAny:"Alle Sprachen",chNone:"Keine offenen Chats in diesen Sprachen. Starte den ersten!",chPeople:"{n} Personen",chTopic:"Thema (optional)",chTalkTo:"Sprache, in der du dich unterhalten möchtest",chStart:"Starten",chNick:"Dein Name in Chats",chWait:"Warte, bis {n} dich hereinlässt…",chDenied:"Deine Anfrage wurde nicht angenommen.",chNoAns:"Keine Antwort. Versuch einen anderen Chat.",chJoined:"Du bist dem Chat beigetreten.",chWants:"{n} ({l}) möchte beitreten",chAccept:"Hereinlassen",chReject:"Ablehnen",chJoinedX:"{n} ist beigetreten",chLeftX:"{n} hat den Chat verlassen",chKickedX:"{n} wurde entfernt",chKickedMe:"Du wurdest aus diesem Chat entfernt.",chClosed:"Dieser Chat ist beendet.",chEnd:"Beenden",chLeave:"Verlassen",chMsg:"Nachricht schreiben…",chMembers:"Personen im Chat",chMute:"Stummschalten",chUnmute:"Ton an",chKick:"Entfernen",chYou:"du",chHost:"hat gestartet",chOff:"Chat-Server nicht erreichbar",chSay:"Nachrichten vorlesen",chOrig:"Original:",chHostGone:"Die Person, die den Chat gestartet hat, ist gegangen.",chCreated:"Chat geöffnet. Andere sehen ihn in der Liste und können um Beitritt bitten.",chMine:"deiner",chMuted:"Stumm"},
  tr:{leftMe:'Sohbetten ayrıldınız.',micfail:'Mikrofon başlamadı, tekrar dokun.',quiet:'Ses duyulmadı, tekrar dokun.',perm:'Mikrofon izni yok. Aşağıya yazabilirsin.',ended:'Sohbet sona erdi. Teşekkürler!',leave:'Ayrıl',leaveSure:'Ayrılmak istiyor musunuz? Tekrar dokunun.',qr:'Kendi telefonunuzdan konuşmak için okutun',qrT:'Telefonunuzun kamerasıyla okutun, sohbete kendi telefonunuzdan devam edin.',on:'Telefonunuz bağlandı',inv:'{n} sizi sohbete davet etti',join:'Katıl',jn:'Söyledikleriniz {n} için çevrilir, {n} ne söylerse kendi dilinizde duyarsınız.',conn:'Bağlı',lost:'Bağlantı yok',back:'Geri çeviri:',warn:' Anlam değişmiş olabilir.',off:'İnternet bağlantısı yok, çeviri yapılamadı.',tap:'Her yere dokun, konuş',pill:'Konuş',w:['BAS','KONUŞ'],tip:'Cevap vermek için kendi tarafınızdaki mikrofona dokunup konuşun.',listen:'Dinliyorum…',stop:'Bitir',work:'Çevriliyor…',ph:'Buraya yaz…',send:'Gönder',
   empty:'Bu tarafta herhangi bir yere dokunup konuşun. Karşınızdaki kişi çeviriyi kendi dilinde duyar.',err:'Çeviri yapılamadı. Tekrar dene.',hint:'Mikrofon çalışmıyor mu? Kutuya dokun ve klavyedeki mikrofon tuşuyla konuş.',kbd:'Klavyedeki mikrofona bas ↓',
   wait:'Bağlantı bekleniyor…',endB:'Bitir',endSure:'Emin misin?',endDone:'Sohbet bitti. Eski QR kod artık çalışmaz.',left:'Karşı taraf sohbetten ayrıldı.',backMe:'Karşıya giden:',warnMe:' Anlam değişmiş olabilir, düzeltmek için mesajına dokun.',peerOn:'Karşı taraf bağlı',cancel:'Vazgeç',fixTr:'Düzelt ve çevir',
-  welcome:'Hoş geldin!',welcomeN:'Hoş geldin, {n}!',go:'Devam etmek için dokun',askT:'Seni adınla selamlayayım. Adın ne?',nameP:'Adın',start:'Başla',chg:'İsmi ve dili değiştir',defL:'Dilin',makeDef:'Varsayılan dilim yap',isDef:'Varsayılan',defSet:'Varsayılan dil kaydedildi.',langNoMic:'Bu dilde sesle konuşma desteklenmiyor, yazarak kullan.',wel0:'Günaydın',wel1:'Tünaydın',wel2:'İyi akşamlar'}};
+  welcome:'Hoş geldin!',welcomeN:'Hoş geldin, {n}!',go:'Devam etmek için dokun',askT:'Seni adınla selamlayayım. Adın ne?',nameP:'Adın',start:'Başla',chg:'İsmi ve dili değiştir',defL:'Dilin',makeDef:'Varsayılan dilim yap',isDef:'Varsayılan',defSet:'Varsayılan dil kaydedildi.',langNoMic:'Bu dilde sesle konuşma desteklenmiyor, yazarak kullan.',wel0:'Günaydın',wel1:'Tünaydın',wel2:'İyi akşamlar',
+  chats:"Sohbetler",chNew:"Yeni sohbet başlat",chMove:"Bu konuşmayı sohbetlere taşı",chMoveSub:"{a} ⇄ {b} · başkaları katılmak için istek gönderebilir",chFrom:"Kimden",chTo:"Kime",chAny:"Tüm diller",chNone:"Bu dillerde açık sohbet yok. İlkini sen başlat!",chPeople:"{n} kişi",chTopic:"Konu (isteğe bağlı)",chTalkTo:"Konuşmak istediğin dil",chStart:"Başlat",chNick:"Sohbetlerdeki adın",chWait:"{n} seni içeri alsın diye bekleniyor…",chDenied:"İsteğin kabul edilmedi.",chNoAns:"Cevap gelmedi. Başka bir sohbet dene.",chJoined:"Sohbete katıldın.",chWants:"{n} ({l}) katılmak istiyor",chAccept:"Kabul et",chReject:"Reddet",chJoinedX:"{n} katıldı",chLeftX:"{n} ayrıldı",chKickedX:"{n} çıkarıldı",chKickedMe:"Bu sohbetten çıkarıldın.",chClosed:"Bu sohbet sona erdi.",chEnd:"Bitir",chLeave:"Ayrıl",chMsg:"Mesaj yaz…",chMembers:"Sohbettekiler",chMute:"Sustur",chUnmute:"Susturmayı kaldır",chKick:"Çıkar",chYou:"sen",chHost:"başlatan",chOff:"Sohbet sunucusuna bağlanılamıyor",chSay:"Mesajları sesli oku",chOrig:"Orijinal:",chHostGone:"Sohbeti başlatan kişi ayrıldı.",chCreated:"Sohbet açıldı. Başkaları listede görüp katılmak için istek gönderebilir.",chMine:"senin",chMuted:"Susturuldu"}};
 /* ready-made phrases: greeting of the time of day (g0-g2) and everyday sentences (p0-p7), hand written for four languages */
 const PHR={tr:['Günaydın!','Tünaydın!','İyi akşamlar!','Teşekkür ederim.','Evet.','Hayır.','Anlamadım, tekrar eder misiniz?','Daha yavaş konuşur musunuz?','Bir dakika lütfen.','Bu ne kadar?','Hoşça kalın!'],
  hu:['Jó reggelt!','Jó napot!','Jó estét!','Köszönöm.','Igen.','Nem.','Nem értem, megismételné?','Lassabban beszélne, kérem?','Egy pillanat, kérem!','Mennyibe kerül?','Viszontlátásra!'],
@@ -478,7 +550,8 @@ const code=e=>e&&(e.code||e.error||e.message)||String(e);
 const DOTS='<span class="dots"><i></i><i></i><i></i></span>';
 const dayPart=()=>{const h=new Date().getHours();return h>=5&&h<12?0:h>=12&&h<18?1:2};
 let uiAuto=load('tercuman.ui3',{}),uiVer=0;const uiC={},uiBusy={};
-const hasUI=l=>!!(HAND[l]&&HAND[l].wel0||l==='en'||uiAuto[l]);
+const UIV=Object.keys(EN).length;
+const hasUI=l=>!!(HAND[l]&&HAND[l].wel0||l==='en'||uiAuto[l]&&uiAuto[l].__v===UIV);
 let ME='tr'; /* the language of my half; set from the default language below */
 function UI(l){
  if(!LI[l])l='en';const k=ME+'|'+uiVer;if(uiC[l]&&uiC[l].k===k)return uiC[l].o;
@@ -493,7 +566,7 @@ const uiFail={};
 function needUI(l){
  if(uiBusy[l])return uiBusy[l];if(uiFail[l]&&Date.now()-uiFail[l]<60e3)return Promise.resolve(false);
  return uiBusy[l]=(async()=>{
-  const keys=Object.keys(EN),out={};let chunk=[],len=0;const groups=[];
+  const have=uiAuto[l]||{},keys=Object.keys(EN).filter(k=>!(k in have)),out=Object.assign({},have);let chunk=[],len=0;const groups=[];
   for(const k of keys){const t=EN[k].trim();if(len+t.length>1400&&chunk.length){groups.push(chunk);chunk=[];len=0}chunk.push(k);len+=t.length+1}
   if(chunk.length)groups.push(chunk);
   const fix=(k,t)=>{t=(t||'').trim().replace(/\{\s*n\s*\}/gi,'{n}');if(!t||(EN[k].includes('{n}')&&!t.includes('{n}')))return null;return EN[k].startsWith(' ')?' '+t:t};
@@ -502,8 +575,8 @@ function needUI(l){
    if(parts.length===g.length)g.forEach((k,i)=>{const v=fix(k,parts[i]);if(v)out[k]=v});
    else await pool(g,4,async k=>{const v=fix(k,await webTr(EN[k].trim(),'en',l));if(v)out[k]=v});
   });
-  if(Object.keys(out).length<keys.length*.6){uiBusy[l]=null;uiFail[l]=Date.now();return false}
-  uiAuto[l]=out;save('tercuman.ui3',uiAuto);uiVer++;
+  if(Object.keys(out).length-Object.keys(have).length<keys.length*.6){uiBusy[l]=null;uiFail[l]=Date.now();return false}
+  out.__v=UIV;uiAuto[l]=out;save('tercuman.ui3',uiAuto);uiVer++;
   try{applyLang();render();splashTexts();guestTexts()}catch(e){}
   return true;
  })();
@@ -1530,6 +1603,7 @@ function onLink(o){
  LINK.seen=Date.now();if(ROLE==='host')LINK.joined=true;if(window.__dbg)console.log('LINK '+ROLE+' got '+o.type+' '+JSON.stringify(o).slice(0,90));
  if(o.type==='msg'&&o.m&&!msgs.some(x=>x.id===o.m.id)){push(o.m,true);speakMsg(o.m)}
  else if(o.type==='upd'&&o.m)updMsg(o.m);
+ else if(o.type==='move'&&ROLE==='guest'&&o.info&&o.info.id){chOpen();chJoin(Object.assign({},o.info,{tok:o.tok}))}
  else if(ROLE==='host'&&o.type==='hello')linkSend({type:'state',far:prefs.far,me:ME,name:NAME,msgs});
  else if(o.type==='lang'&&o.far&&LI[o.far]){
   if(ROLE==='guest'){prefs.far=o.far;if(LI[o.me])ME=o.me;msgs=[];applyLang();render()}
@@ -1664,8 +1738,289 @@ setInterval(()=>{if(dayPart()!==partNow)applyLang()},60e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>AWAY)freshStart()});
 window.addEventListener('pageshow',e=>{if(e.persisted)freshStart()});
 /* ---------- app version, offline start, connection state ---------- */
+/* =====================================================================
+   Public chats: a list of open chats anyone can browse, filtered by language. The person who opens a chat lets
+   each newcomer in. Messages are end-to-end encrypted with a key only the people let in have; every phone
+   translates incoming messages into its own language. Runs on the same free open server, without accounts.
+   Server topics: tercuman/v2/lobby/<chat>  public listing (kept on the server, renewed every 30 s)
+                  tercuman/v2/r/<chat>/m     the conversation (encrypted with the chat key)
+                  tercuman/v2/r/<chat>/req   requests to join
+                  tercuman/v2/r/<chat>/to/<person>  answers from the host to one person (encrypted for that person)
+   ===================================================================== */
+const CH={cl:null,up:false,bi:0,q:[],rooms:{},room:null,view:'list',say:load('tercuman.chsay',false),
+ me:{id:load('tercuman.cid','')||rid(12),nick:String(load('tercuman.nick','')||'').slice(0,24)},filt:{a:'',b:''},hb:0,ready:null};
+save('tercuman.cid',CH.me.id);
+if(!CH.me.nick){CH.me.nick='Anon '+(1000+Math.floor(Math.random()*9000));save('tercuman.nick',CH.me.nick)}
+const myLang=()=>ROLE==='guest'?prefs.far:ME;
+const LOBBY='tercuman/v2/lobby/',RB=id=>'tercuman/v2/r/'+id;
+const chClean=(t,n)=>String(t||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,n);
+/* ---- keys ---- */
+const ecGen=()=>crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey']);
+const ecPub=k=>crypto.subtle.exportKey('jwk',k.publicKey).then(j=>({kty:j.kty,crv:j.crv,x:j.x,y:j.y}));
+async function ecShared(priv,pubJwk){const pub=await crypto.subtle.importKey('jwk',Object.assign({ext:true},pubJwk),{name:'ECDH',namedCurve:'P-256'},false,[]);
+ return crypto.subtle.deriveKey({name:'ECDH',public:pub},priv,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function aesEnc(k,o){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(o)));return b64u(iv)+'.'+b64u(ct)}
+async function aesDec(k,t){const [a,b]=String(t).split('.');const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64u(a)},k,ub64u(b));return JSON.parse(new TextDecoder().decode(pt))}
+const impKey=raw=>crypto.subtle.importKey('raw',ub64u(raw),'AES-GCM',false,['encrypt','decrypt']);
+async function newKey(){const raw=b64u(crypto.getRandomValues(new Uint8Array(32)));return{raw,key:await impKey(raw)}}
+/* ---- connection ---- */
+function chConnect(){
+ if(CH.ready)return CH.ready;
+ CH.ready=new Promise(async res=>{
+  try{await loadJS(MQTT_JS)}catch(e){CH.ready=null;chUI();return res(false)}
+  const go=()=>{
+   let o='';try{o=localStorage.getItem('tercuman.broker')||''}catch(e){}
+   const cl=mqtt.connect(o||BROKERS[CH.bi],{clientId:'tcc_'+rid(10),keepalive:20,reconnectPeriod:3000,connectTimeout:8000,clean:true,protocolVersion:4});
+   CH.cl=cl;let ok=false;
+   cl.on('connect',()=>{ok=true;CH.up=true;cl.subscribe(LOBBY+'+',{qos:0});chSubRoom();const q=CH.q.splice(0);q.forEach(x=>cl.publish(x[0],x[1],x[2]));if(CH.room&&CH.room.host)chList();chUI();res(true)});
+   cl.on('message',(t,p)=>chOnMsg(t,p.toString()));
+   cl.on('close',()=>{CH.up=false;chUI()});cl.on('offline',()=>{CH.up=false;chUI()});
+   setTimeout(()=>{if(!ok&&CH.cl===cl&&CH.bi===0){cl.end(true);CH.cl=null;CH.bi=1;go()}else if(!ok)res(false)},9000);
+  };go();
+ });
+ return CH.ready}
+function chPub(t,p,o){o=o||{qos:1};if(CH.cl&&CH.up)CH.cl.publish(t,p,o);else CH.q.push([t,p,o])}
+function chSubRoom(){const R=CH.room;if(!R||!CH.cl||!CH.up)return;const b=RB(R.id);
+ CH.cl.subscribe(R.host?[b+'/m',b+'/req']:[b+'/m',b+'/to/'+CH.me.id],{qos:1})}
+function chUnsub(R){if(!CH.cl)return;const b=RB(R.id);try{CH.cl.unsubscribe([b+'/m',b+'/req',b+'/to/'+CH.me.id])}catch(e){}}
+async function chRoomSend(o){const R=CH.room;if(!R||!R.key)return;o.kv=R.kv;chPub(RB(R.id)+'/m',await aesEnc(R.key,o))}
+async function chTo(id,o,sh){chPub(RB(CH.room.id)+'/to/'+id,JSON.stringify({box:await aesEnc(sh,o)}))}
+/* the public listing: chat, languages, how many people; only the host writes it */
+function chList(gone){const R=CH.room;if(!R||!R.host)return;
+ if(gone){chPub(LOBBY+R.id,'',{qos:1,retain:true});return}
+ const langs=[...new Set([R.from,R.to,...Object.values(R.members).map(m=>m.lang)].filter(l=>LI[l]))];
+ chPub(LOBBY+R.id,JSON.stringify({v:2,id:R.id,title:R.title,from:R.from,to:R.to,langs,nick:CH.me.nick,n:1+Object.keys(R.members).length,ts:Date.now(),pub:R.pub}),{qos:1,retain:true})}
+const chMembers=()=>{const R=CH.room;return[{id:CH.me.id,nick:CH.me.nick,lang:myLang(),host:true}].concat(Object.entries(R.members).map(([id,m])=>({id,nick:m.nick,lang:m.lang})))};
+/* ---- incoming ---- */
+let lobT=0;
+async function chOnMsg(t,p){
+ if(t.startsWith(LOBBY)){const id=t.slice(LOBBY.length);
+  if(!p)delete CH.rooms[id];
+  else try{const o=JSON.parse(p);if(o&&o.v===2&&o.id===id&&o.pub&&LI[o.from])CH.rooms[id]={id,title:chClean(o.title,60),from:o.from,to:LI[o.to]?o.to:'',langs:(Array.isArray(o.langs)?o.langs:[]).filter(l=>LI[l]).slice(0,12),nick:chClean(o.nick,24)||'Anon',n:Math.max(1,Math.min(99,+o.n||1)),ts:+o.ts||0,pub:o.pub}}catch(e){}
+  clearTimeout(lobT);lobT=setTimeout(()=>{if(CH.view==='list')chRenderList()},150);return}
+ const R=CH.room;if(!R||!t.startsWith(RB(R.id)+'/'))return;const sub=t.slice(RB(R.id).length+1);
+ if(sub==='m'){if(!R.key)return;let o=null;for(const k of [R.key,R.prev])if(k&&!o)try{o=await aesDec(k,p)}catch(e){}if(o)chRoomMsg(o)}
+ else if(sub==='req'&&R.host){try{chReq(JSON.parse(p))}catch(e){}}
+ else if(sub==='to/'+CH.me.id&&!R.host){try{const o=await aesDec(R.sh,JSON.parse(p).box);chToMe(o)}catch(e){}}
+}
+function chNote(k,vars,raw){const R=CH.room;if(!R)return;R.msgs.push({sys:true,k,vars:vars||{},raw,t:Date.now()});chRenderRoom()}
+const fill=(s,v)=>String(s).replace(/\{(\w)\}/g,(m,k)=>v[k]!=null?v[k]:m);
+function chRoomMsg(o){
+ const R=CH.room;if(!o||!o.type)return;
+ if(o.from&&R.host&&R.members[o.from])R.members[o.from].seen=Date.now();
+ if(o.type==='msg'){
+  if(o.from===CH.me.id||R.msgs.some(m=>m.id===o.id)||R.muted.has(o.from))return;
+  if(R.host&&!R.members[o.from])return; /* not let in (or removed): ignored */
+  const m={id:chClean(o.id,16),from:o.from,nick:chClean(o.nick,24)||'Anon',lang:LI[o.lang]?o.lang:'en',text:chClean(o.text,500),t:Date.now()};if(!m.text)return;
+  R.msgs.push(m);chTrans(m);chRenderRoom();
+ }
+ else if(o.type==='hb'&&o.host&&!R.host){R.hostSeen=Date.now();if(Array.isArray(o.members))R.list=o.members.slice(0,50).map(x=>({id:x.id,nick:chClean(x.nick,24),lang:LI[x.lang]?x.lang:'en',host:!!x.host}));chRenderRoom()}
+ else if(!R.host&&(o.type==='join'||o.type==='leave'||o.type==='gone'||o.type==='kicked')){
+  if(o.id===CH.me.id)return;chNote({join:'chJoinedX',leave:'chLeftX',gone:'chLeftX',kicked:'chKickedX'}[o.type],{n:chClean(o.nick,24)})}
+ else if(o.type==='leave'&&R.host&&R.members[o.from]){const n=R.members[o.from].nick;delete R.members[o.from];chNote('chLeftX',{n});chRoomSend({type:'leave',id:o.from,nick:n});chList()}
+ else if(o.type==='close'&&!R.host){chNote('chClosed');chStop(true)}
+}
+/* incoming text appears in my language; the original stays one tap away */
+function chTrans(m){
+ const to=myLang();if(m.lang===to){m.my=m.text;chSpeak(m);return}
+ webTr(m.text,m.lang,to).then(t=>{m.my=t||m.text;chRenderRoom();chSpeak(m)});
+}
+function chSpeak(m){if(CH.say&&CH.view==='room'&&m.my)speak(m.my,myLang())}
+/* ---- host: requests, letting in, removing ---- */
+function chReq(q){
+ const R=CH.room;if(!q||!q.id||!q.pub||R.banned.has(q.id)||R.members[q.id]||R.closed)return;
+ q={id:chClean(q.id,16),nick:chClean(q.nick,24)||'Anon',lang:LI[q.lang]?q.lang:'en',pub:q.pub,tok:chClean(q.tok,16),t:Date.now()};
+ if(R.invite&&q.tok===R.invite){R.invite='';chAccept(q);return}
+ if(R.reqs.some(x=>x.id===q.id))return;
+ R.reqs.push(q);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}chRenderRoom();
+}
+async function chAccept(q){
+ const R=CH.room;R.reqs=R.reqs.filter(x=>x.id!==q.id);
+ let sh;try{sh=await ecShared(R.pair.privateKey,q.pub)}catch(e){chRenderRoom();return}
+ R.members[q.id]={nick:q.nick,lang:q.lang,seen:Date.now(),sh};
+ await chTo(q.id,{type:'ok',key:R.keyRaw,kv:R.kv,title:R.title,members:chMembers()},sh);
+ chNote('chJoinedX',{n:q.nick});setTimeout(()=>{chRoomSend({type:'join',id:q.id,nick:q.nick,lang:q.lang});chHb()},300);chList();
+}
+async function chReject(q){const R=CH.room;R.reqs=R.reqs.filter(x=>x.id!==q.id);chRenderRoom();
+ try{await chTo(q.id,{type:'no'},await ecShared(R.pair.privateKey,q.pub))}catch(e){}}
+/* removing someone also changes the chat key, so they cannot read anything that follows */
+async function chKick(id){
+ const R=CH.room,m=R.members[id];if(!m)return;R.banned.add(id);delete R.members[id];
+ try{await chTo(id,{type:'kick'},m.sh)}catch(e){}
+ const k=await newKey();R.prev=R.key;R.kv++;
+ for(const [mid,x] of Object.entries(R.members))await chTo(mid,{type:'rekey',key:k.raw,kv:R.kv},x.sh);
+ R.key=k.key;R.keyRaw=k.raw;setTimeout(()=>{R.prev=null},15000);
+ chNote('chKickedX',{n:m.nick});setTimeout(()=>chRoomSend({type:'kicked',id,nick:m.nick}),400);chList();chPeople(false);
+}
+/* ---- member: answers from the host ---- */
+async function chToMe(o){
+ const R=CH.room;if(!R)return;
+ if(o.type==='ok'&&R.pending){R.key=await impKey(o.key);R.kv=o.kv;R.pending=false;R.hostSeen=Date.now();if(o.title)R.title=chClean(o.title,60);
+  if(Array.isArray(o.members))R.list=o.members;clearTimeout(R.wt);chNote('chJoined');chHeart()}
+ else if(o.type==='no'&&R.pending){chFlash('chDenied');chStop(false);chGo('list')}
+ else if(o.type==='rekey'&&!R.pending){R.prev=R.key;R.key=await impKey(o.key);R.kv=o.kv;setTimeout(()=>{if(CH.room===R)R.prev=null},15000)}
+ else if(o.type==='kick'){chNote('chKickedMe');chStop(true)}
+}
+/* ---- starting, joining, leaving ---- */
+async function chCreate(o){
+ if(CH.room)await chExit();
+ chConnect();
+ const k=await newKey(),pair=await ecGen(),pub=await ecPub(pair);
+ CH.room={id:rid(12),host:true,title:chClean(o.title,60),from:myLang(),to:LI[o.to]&&o.to!==myLang()?o.to:'',key:k.key,keyRaw:k.raw,kv:1,pair,pub,members:{},msgs:[],reqs:[],muted:new Set(),banned:new Set(),invite:o.invite||''};
+ chSubRoom();chList();chNote('chCreated');chHeart();chGo('room');return CH.room;
+}
+async function chJoin(info){
+ const r=info&&(CH.rooms[info.id]||info);if(!r||!r.pub)return;
+ if(CH.room){if(CH.room.id===r.id){chGo('room');return}await chExit()}
+ chConnect();
+ const pair=await ecGen(),pub=await ecPub(pair);let sh;try{sh=await ecShared(pair.privateKey,r.pub)}catch(e){return}
+ CH.room={id:r.id,host:false,title:r.title,from:r.from,to:r.to,hostNick:r.nick,pair,sh,key:null,kv:0,members:{},list:[],msgs:[],muted:new Set(),pending:true};
+ chSubRoom();
+ const send=()=>chPub(RB(r.id)+'/req',JSON.stringify({id:CH.me.id,nick:CH.me.nick,lang:myLang(),pub,tok:info.tok||''}));
+ setTimeout(send,400);const R=CH.room;R.rs=setInterval(()=>{if(CH.room===R&&R.pending)send();else clearInterval(R.rs)},20000);
+ R.wt=setTimeout(()=>{if(CH.room===R&&R.pending){chFlash('chNoAns');chStop(false);chGo('list')}},90000);
+ chGo('room');
+}
+/* heartbeats: the host renews the listing and the member list, everyone says they are still here;
+   someone silent for 100 s has gone (phone locked, no signal, app closed) */
+function chHeart(){clearInterval(CH.hb);CH.hb=setInterval(chHb,30000);chHb()}
+function chHb(){
+ const R=CH.room;if(!R||R.closed){clearInterval(CH.hb);return}
+ if(R.host){const now=Date.now();
+  for(const [id,m] of Object.entries(R.members))if(now-m.seen>100000){delete R.members[id];chNote('chLeftX',{n:m.nick});chRoomSend({type:'gone',id,nick:m.nick})}
+  R.reqs=R.reqs.filter(q=>now-q.t<120000);
+  chList();chRoomSend({type:'hb',host:true,from:CH.me.id,members:chMembers()});chRenderRoom()}
+ else if(!R.pending){chRoomSend({type:'hb',from:CH.me.id});if(R.hostSeen&&Date.now()-R.hostSeen>100000){chNote('chHostGone');chStop(true)}}
+}
+/* stop taking part: keep = leave the messages on screen (the chat has ended) */
+function chStop(keep){const R=CH.room;if(!R)return;R.closed=true;clearInterval(CH.hb);clearInterval(R.rs);clearTimeout(R.wt);chUnsub(R);if(!keep){CH.room=null}chRenderRoom()}
+async function chExit(){
+ const R=CH.room;if(!R)return;
+ if(!R.closed){if(R.host){await chRoomSend({type:'close'});chList(true)}else if(!R.pending)await chRoomSend({type:'leave',from:CH.me.id,nick:CH.me.nick})}
+ chStop(false);
+}
+async function chSend(text){
+ const R=CH.room;text=chClean(text,500);if(!R||!text||R.pending||R.closed||!R.key)return;
+ const m={id:rid(10),from:CH.me.id,nick:CH.me.nick,lang:myLang(),text,t:Date.now(),mine:true,my:text};
+ R.msgs.push(m);chRenderRoom();
+ await chRoomSend({type:'msg',id:m.id,from:m.from,nick:m.nick,lang:m.lang,text});
+}
+/* the face-to-face conversation goes to the chats: same two languages, without its history;
+   a person connected by QR code comes along and is let in automatically */
+async function chMove(){
+ const to=prefs.far;if(ROLE==='host'&&msgs.length)archive();
+ const tok=(ROLE==='host'&&peerOn())?rid(10):'';
+ const R=await chCreate({title:'',to,invite:tok});
+ if(tok)setTimeout(()=>linkSend({type:'move',tok,info:{id:R.id,title:R.title,from:R.from,to:R.to,nick:CH.me.nick,pub:R.pub}}),500);
+}
+/* ---- voice input in the chat ---- */
+let chRec=null;
+function chMic(){
+ const b=$('#chMic'),inp=$('#chIn');
+ if(chRec){try{chRec.stop()}catch(e){}return}
+ if(!SR||!nativeOK){inp.focus();return}
+ stopSpeak();audioMode('play-and-record');
+ const r=new SR();chRec=r;r.lang=L[myLang()].bcp;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ const base=inp.value?inp.value.trim()+' ':'';
+ r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;inp.value=base+t.trim()};
+ r.onend=()=>{if(chRec!==r)return;chRec=null;b.classList.remove('on');if(IOSDEV&&nativeOK)releaseMic();else audioMode('auto');
+  const v=inp.value.trim();if(v){inp.value='';chSend(v)}};
+ r.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error||''))nativeOK=false};
+ try{r.start();b.classList.add('on')}catch(e){chRec=null}
+}
+/* ---- screens ---- */
+const CV=()=>$('#chat');
+function chOpen(){if(live)finish();stopSpeak();closeDD();CV().hidden=false;document.body.classList.add('chatting');chConnect();chGo(CH.room?'room':'list')}
+function chClose(){CV().hidden=true;document.body.classList.remove('chatting');chPeople(false)}
+function chGo(v){CH.view=v;chUI()}
+let flashT=0;
+function chFlash(k){const e=$('#chFlash');e.textContent=L[myLang()][k]||k;e.hidden=false;clearTimeout(flashT);flashT=setTimeout(()=>{e.hidden=true},4000)}
+function chUI(){
+ if(CV().hidden)return;const T=L[myLang()];
+ $('#chList').hidden=CH.view!=='list';$('#chRoom').hidden=CH.view!=='room';
+ $('#chOff').hidden=!!CH.up||!CH.ready;$('#chOff').textContent=T.chOff;
+ $('#chSay').classList.toggle('on',!!CH.say);$('#chSay').title=T.chSay;
+ if(CH.view==='list')chRenderList();else chRenderRoom();
+}
+const langOpts=(sel,ui,any)=>(any?`<option value="">${esc(any)}</option>`:'')+LANGS.map(x=>`<option value="${x[0]}"${x[0]===sel?' selected':''}>${esc(lname(x[0],x[0]))}${x[0]!==ui?' · '+esc(lname(x[0],ui)):''}</option>`).join('');
+function chRenderList(){
+ const T=L[myLang()],ui=myLang(),now=Date.now();
+ $('#chTitle').textContent=T.chats;$('#chBack').hidden=true;$('#chX').hidden=ROLE==='guest';$('#chExit').hidden=true;$('#chPpl').hidden=true;$('#chSay').hidden=true;
+ if(!CH.filt.init){CH.filt={a:ui,b:'',init:1}}
+ $('#chNickL').textContent=T.chNick;const ni=$('#chNick');if(document.activeElement!==ni)ni.value=CH.me.nick;
+ $('#chFA').innerHTML=langOpts(CH.filt.a,ui,T.chAny);$('#chFB').innerHTML=langOpts(CH.filt.b,ui,T.chAny);
+ $('#chFromL').textContent=T.chFrom;$('#chToL').textContent=T.chTo;
+ const mv=$('#chMoveC'),canMove=ROLE==='host'&&!(CH.room&&CH.room.host);mv.hidden=!canMove;
+ if(canMove){$('#chMoveT').textContent=T.chMove;$('#chMoveS').textContent=fill(T.chMoveSub,{a:lname(ME,ui),b:lname(prefs.far,ui)})}
+ $('#chNewB').textContent=T.chNew;$('#chNewTopic').placeholder=T.chTopic;$('#chNewToL').textContent=T.chTalkTo;
+ const nt=$('#chNewTo');if(!nt.dataset.v){nt.dataset.v=1;nt.innerHTML=langOpts('',ui,T.chAny)}
+ $('#chNewGo').textContent=T.chStart;
+ const rows=Object.values(CH.rooms).filter(r=>now-r.ts<180000&&(!CH.filt.a||r.langs.includes(CH.filt.a))&&(!CH.filt.b||r.langs.includes(CH.filt.b)))
+  .sort((a,b)=>(CH.room&&b.id===CH.room.id)-(CH.room&&a.id===CH.room.id)||b.ts-a.ts);
+ $('#chRooms').innerHTML=rows.length?rows.map(r=>{const mine=CH.room&&CH.room.id===r.id;
+  const pair=r.to?`${lname(r.from,ui)} ⇄ ${lname(r.to,ui)}`:lname(r.from,ui);
+  return `<button class="chr${mine?' mine':''}" data-r="${esc(r.id)}"><span class="chf">${r.langs.slice(0,4).map(flagHTML).join('')}</span><span class="chm"><b>${esc(r.title||pair)}</b><small>${esc(r.title?pair+' · ':'')}${esc(r.nick)} · <span class="chn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4Z"/></svg>${r.n}</span>${mine?' · '+esc(T.chMine):''}</small></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6z"/></svg></button>`}).join('')
+  :`<p class="chnone">${esc(T.chNone)}</p>`;
+}
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+function chRenderRoom(){
+ if(CH.view!=='room'||CV().hidden)return;
+ const R=CH.room,T=L[myLang()],ui=myLang();
+ $('#chBack').hidden=false;$('#chX').hidden=true;$('#chSay').hidden=false;
+ if(!R){$('#chTitle').textContent=T.chats;$('#chMsgs').innerHTML='';$('#chReqs').innerHTML='';$('#chExit').hidden=true;$('#chPpl').hidden=true;$('#chForm').hidden=true;return}
+ const pair=R.to?`${lname(R.from,ui)} ⇄ ${lname(R.to,ui)}`:lname(R.from,ui);
+ $('#chTitle').textContent=R.title||pair;
+ const n=R.host?1+Object.keys(R.members).length:(R.list||[]).length||1;
+ $('#chPpl').hidden=R.pending||R.closed;$('#chPplN').textContent=n;
+ const ex=$('#chExit');ex.hidden=R.closed;ex.textContent=R.host?T.chEnd:T.chLeave;
+ $('#chReqs').innerHTML=R.host&&!R.closed?R.reqs.map(q=>`<div class="chq">${flagHTML(q.lang)}<span>${esc(fill(T.chWants,{n:q.nick,l:lname(q.lang,ui)}))}</span><button class="chok" data-q="${esc(q.id)}">${esc(T.chAccept)}</button><button class="chno" data-q="${esc(q.id)}">${esc(T.chReject)}</button></div>`).join(''):'';
+ let h='';
+ if(R.pending)h+=`<div class="chsys wait">${DOTS}<br>${esc(fill(T.chWait,{n:R.hostNick||'Anon'}))}</div>`;
+ h+=R.msgs.map(m=>{
+  if(m.sys)return `<div class="chsys">${esc(fill(T[m.k]||m.k,m.vars))}</div>`;
+  if(m.mine)return `<div class="chb me"><span>${esc(m.text)}</span></div>`;
+  const orig=m.lang!==ui;
+  return `<div class="chb" data-m="${esc(m.id)}" style="--h:${hue(m.from)}"><i>${esc(m.nick)} ${flagHTML(m.lang)}</i><span>${m.my!=null?esc(m.my):DOTS}</span>${orig&&m.my!=null?`<small>${esc(T.chOrig)} ${esc(m.text)}</small>`:''}</div>`}).join('');
+ const box=$('#chMsgs'),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80;box.innerHTML=h;if(atEnd)box.scrollTop=box.scrollHeight;
+ const f=$('#chForm');f.hidden=R.pending||R.closed;$('#chIn').placeholder=T.chMsg;
+ if(!$('#chPeople').hidden)chPeople(true);
+}
+function chPeople(show){
+ const P=$('#chPeople');if(!show){P.hidden=true;return}
+ const R=CH.room;if(!R){P.hidden=true;return}const T=L[myLang()],ui=myLang();
+ const list=R.host?chMembers():(R.list||[]);
+ P.innerHTML=`<div class="chpp"><b>${esc(T.chMembers)}</b><button class="chpx" aria-label="×">×</button></div>`+list.map(p=>{const me=p.id===CH.me.id,mu=R.muted.has(p.id);
+  return `<div class="chpr">${flagHTML(p.lang)}<span><b>${esc(p.nick)}</b><small>${esc(lname(p.lang,ui))}${p.host?' · '+esc(T.chHost):''}${me?' · '+esc(T.chYou):''}${mu?' · '+esc(T.chMuted):''}</small></span>${me?'':`<button data-mute="${esc(p.id)}">${esc(mu?T.chUnmute:T.chMute)}</button>`}${R.host&&!me?`<button class="kick" data-kick="${esc(p.id)}">${esc(T.chKick)}</button>`:''}</div>`}).join('');
+ P.hidden=false;
+}
+/* ---- events ---- */
+$('#bChat').onclick=()=>{unlock();chOpen()};
+CV().addEventListener('click',e=>{
+ const t=e.target;
+ if(t.closest('#chX')){chClose();return}
+ if(t.closest('#chBack')){chPeople(false);if(CH.room&&CH.room.closed)CH.room=null;chGo('list');return}
+ if(t.closest('#chExit')){chExit().then(()=>{CH.room=null;chGo('list')});return}
+ if(t.closest('#chSay')){CH.say=!CH.say;save('tercuman.chsay',CH.say);if(!CH.say)stopSpeak();chUI();return}
+ if(t.closest('#chPpl')){chPeople($('#chPeople').hidden);return}
+ if(t.closest('.chpx')){chPeople(false);return}
+ const mu=t.closest('[data-mute]');if(mu){const R=CH.room,id=mu.dataset.mute;if(R.muted.has(id))R.muted.delete(id);else R.muted.add(id);chPeople(true);return}
+ const kk=t.closest('[data-kick]');if(kk){chKick(kk.dataset.kick);return}
+ const ok=t.closest('.chok');if(ok){const q=CH.room.reqs.find(x=>x.id===ok.dataset.q);if(q)chAccept(q);return}
+ const no=t.closest('.chno');if(no){const q=CH.room.reqs.find(x=>x.id===no.dataset.q);if(q)chReject(q);return}
+ const r=t.closest('.chr');if(r){chJoin({id:r.dataset.r});return}
+ if(t.closest('#chMoveC')){chMove();return}
+ if(t.closest('#chNewB')){$('#chNewF').hidden=!$('#chNewF').hidden;return}
+ if(t.closest('#chMic')){unlock();chMic();return}
+ const b=t.closest('.chb[data-m]');if(b){const m=CH.room&&CH.room.msgs.find(x=>x.id===b.dataset.m);if(m&&m.my)speak(m.my,myLang());return}
+});
+$('#chFA').onchange=e=>{CH.filt.a=e.target.value;chRenderList()};
+$('#chFB').onchange=e=>{CH.filt.b=e.target.value;chRenderList()};
+$('#chNick').onchange=e=>{const v=chClean(e.target.value,24);if(v){CH.me.nick=v;save('tercuman.nick',v)}else e.target.value=CH.me.nick};
+$('#chNewF').onsubmit=e=>{e.preventDefault();chCreate({title:$('#chNewTopic').value,to:$('#chNewTo').value});$('#chNewTopic').value='';$('#chNewF').hidden=true};
+$('#chForm').onsubmit=e=>{e.preventDefault();const i=$('#chIn'),v=i.value;i.value='';chSend(v)};
+
 if(window.__test)window.__app={speak,state:()=>({live:!!live,rec:!!rec,nativeOK,dict:!!dict})};
-const APP_VERSION='1.8.7';
+const APP_VERSION='1.9.0';
 $('#ver').textContent='v'+APP_VERSION;$('#cver').textContent='v'+APP_VERSION;$('#ver2').textContent='Sürüm '+APP_VERSION;if(voiceUsed)voiceNote(voiceUsed);
 function netState(){$('#net').hidden=navigator.onLine!==false}
 window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
