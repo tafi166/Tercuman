@@ -380,6 +380,12 @@ button.ln{display:block;width:100%;text-align:start}
 .ln .o{font-size:15px;opacity:.75}
 .pact{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:10px}
 .pact .arm{background:#c4122f;color:#fff}
+.gset{margin:14px 0 4px;padding:12px;border-radius:14px;background:light-dark(#fff,#1d2024);display:flex;flex-direction:column;gap:6px}
+.gset small{font-size:12.5px;opacity:.75;line-height:1.4}.gset a{color:inherit;font-weight:700}
+.grow{display:flex;gap:8px}.grow input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid light-dark(#d9dce1,#2d3137);background:transparent;color:inherit}
+.grow button{padding:9px 14px;border-radius:10px;background:#1b1b1b;color:#fff;font-weight:800}
+#gState{font-size:13px;font-weight:700}
+.b.them.glv{opacity:.9}
 .pact[hidden],#srch[hidden],#pBack[hidden]{display:none!important}
 .pnote{font-size:13px;opacity:.65;text-align:center;margin:10px 0 0}
 #pst{font-size:14px;font-weight:600;color:light-dark(#0b6b3a,#7fdca5);min-height:1.2em}
@@ -500,6 +506,7 @@ button.ln{display:block;width:100%;text-align:start}
  <div class="pact" id="pact" hidden><button id="pShare">Paylaş</button><button id="pCopy">Kopyala</button><button id="pDel">Sil</button></div>
  <p id="pst" aria-live="polite"></p>
  <div class="plist" id="plist"></div>
+ <div class="gset" id="gset"><b>Google canlı çeviri</b><small>Yüz yüze konuşmada çeviri ve ses, Google Çeviri'deki canlı çeviri modeliyle yapılır: daha akıcı ve daha doğal. Ücretsiz anahtarı <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>'dan al ve buraya yapıştır. Anahtar sadece bu telefonda saklanır. Ücretsiz kullanımda Google konuşmaları ürünlerini geliştirmek için kullanabilir.</small><div class="grow"><input id="gKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı"><button id="gSave">Kaydet</button></div><span id="gState"></span></div>
  <p class="pnote">Geçmiş sadece bu cihazda, bu tarayıcıda saklanır. Önemli bir konuşmayı Paylaş ile Notlar'a ya da kendinize gönderin. <span id="ver2"></span></p>
 </div>
 
@@ -530,24 +537,24 @@ const EN={leftMe:'You left the conversation.',micfail:"The microphone didn't sta
  wait:'Waiting for the connection…',endB:'End',endSure:'Sure?',endDone:'The conversation has ended. The old QR code no longer works.',left:'The other person left the conversation.',backMe:'Sent:',warnMe:' The meaning may have changed. Tap your message to fix it.',peerOn:'The other person is connected',cancel:'Cancel',fixTr:'Fix and translate',
  welcome:'Welcome!',welcomeN:'Welcome, {n}!',go:'Tap to continue',askT:'Let me greet you by name. What is your name?',nameP:'Your name',start:'Start',chg:'Change name and language',defL:'Your language',makeDef:'Make this my default language',isDef:'Default',defSet:'Default language saved.',langNoMic:'Voice input is not available for this language. Please type.',
  wel0:'Good morning',wel1:'Good afternoon',wel2:'Good evening',
- chats:"Chats",chNew:"Start a new chat",chMove:"Move this conversation to chats",chMoveSub:"{a} ⇄ {b} · others can ask to join",chFrom:"From",chTo:"To",chAny:"All languages",chNone:"No open chats in these languages. Start the first one!",chPeople:"{n} people",chTopic:"Topic (optional)",chTalkTo:"Language you want to talk with",chStart:"Start",chNick:"Your name in chats",chWait:"Waiting for {n} to let you in…",chDenied:"Your request was not accepted.",chNoAns:"No answer. Try another chat.",chJoined:"You joined the chat.",chWants:"{n} ({l}) wants to join",chAccept:"Let in",chReject:"Decline",chJoinedX:"{n} joined",chLeftX:"{n} left",chKickedX:"{n} was removed",chKickedMe:"You were removed from this chat.",chClosed:"This chat has ended.",chEnd:"End",chLeave:"Leave",chMsg:"Write a message…",chMembers:"People in this chat",chMute:"Mute",chUnmute:"Unmute",chKick:"Remove",chYou:"you",chHost:"started it",chOff:"Cannot reach the chat server",chRe:"Reconnecting to the chat server…",chSay:"Read messages aloud",chOrig:"Original:",chHostGone:"The person who started this chat has left.",chCreated:"Chat opened. Others can see it in the list and ask to join.",chMine:"yours",chMuted:"Muted",chTrFail:"Couldn't translate. Tap to try again.",chTapView:"Photo · tap to view",chImgFail:"The photo could not be prepared.",chSave:"Save",chPhoto:"Photo"};
+ chats:"Chats",chNew:"Start a new chat",chMove:"Move this conversation to chats",chMoveSub:"{a} ⇄ {b} · others can ask to join",chFrom:"From",chTo:"To",chAny:"All languages",chNone:"No open chats in these languages. Start the first one!",chPeople:"{n} people",chTopic:"Topic (optional)",chTalkTo:"Language you want to talk with",chStart:"Start",chNick:"Your name in chats",chWait:"Waiting for {n} to let you in…",chDenied:"Your request was not accepted.",chNoAns:"No answer. Try another chat.",chJoined:"You joined the chat.",chWants:"{n} ({l}) wants to join",chAccept:"Let in",chReject:"Decline",chJoinedX:"{n} joined",chLeftX:"{n} left",chKickedX:"{n} was removed",chKickedMe:"You were removed from this chat.",chClosed:"This chat has ended.",chEnd:"End",chLeave:"Leave",chMsg:"Write a message…",chMembers:"People in this chat",chMute:"Mute",chUnmute:"Unmute",chKick:"Remove",chYou:"you",chHost:"started it",chOff:"Cannot reach the chat server",chRe:"Reconnecting to the chat server…",chSay:"Read messages aloud",chOrig:"Original:",chHostGone:"The person who started this chat has left.",chCreated:"Chat opened. Others can see it in the list and ask to join.",chMine:"yours",chMuted:"Muted",chTrFail:"Couldn't translate. Tap to try again.",chTapView:"Photo · tap to view",chImgFail:"The photo could not be prepared.",chSave:"Save",glFail:"Google live translation could not be reached, the usual translation is used.",glKey:"The Gemini key did not work. The usual translation is used.",chPhoto:"Photo"};
 const HAND={
  hu:{leftMe:'Kilépett a beszélgetésből.',micfail:'A mikrofon nem indult el, koppintson újra.',quiet:'Nem hallottam semmit, koppintson újra.',perm:'A mikrofon nincs engedélyezve. Írjon inkább lent.',ended:'A beszélgetés véget ért. Köszönjük!',leave:'Kilépés',leaveSure:'Biztosan kilép? Koppintson újra.',qr:'Olvassa be, és beszéljen a saját telefonjáról',qrT:'Olvassa be a telefonja kamerájával, és a beszélgetést a saját telefonján folytathatja.',on:'Telefonja csatlakozott',inv:'{n} meghívta Önt a beszélgetésbe',join:'Csatlakozás',jn:'Amit mond, lefordítjuk {n} számára, és amit {n} mond, azt az Ön nyelvén hallja.',conn:'Kapcsolódva',lost:'Nincs kapcsolat',back:'Visszafordítva:',warn:' Lehet, hogy a jelentés megváltozott.',off:'Nincs internetkapcsolat, a fordítás nem sikerült.',tap:'Koppintson bárhova',pill:'Beszéljen',w:['KOPPINTS','BESZÉLJ'],tip:'Ha válaszolni szeretne, koppintson a saját oldalán a mikrofonra, és beszéljen.',listen:'Hallgatom…',stop:'Kész',work:'Fordítás…',ph:'Írjon ide…',send:'Küldés',
   empty:'Koppintson bárhova ezen a felén, és beszéljen. A partnere a saját nyelvén hallja a fordítást.',err:'Nem sikerült lefordítani. Próbálja újra.',hint:'Nincs mikrofon? Koppintson a mezőbe, és használja a billentyűzet mikrofonját.',kbd:'Billentyűzet mikrofonja ↓',
   wait:'Kapcsolódásra vár…',endB:'Befejezés',endSure:'Biztos?',endDone:'A beszélgetés véget ért. A régi QR-kód már nem működik.',left:'A másik fél kilépett a beszélgetésből.',backMe:'Átküldve:',warnMe:' Lehet, hogy a jelentés megváltozott, koppints az üzenetedre a javításhoz.',peerOn:'A másik fél csatlakozott',cancel:'Mégse',fixTr:'Javítás és fordítás',
   welcome:'Üdvözöllek!',welcomeN:'Üdvözöllek, {n}!',go:'Koppints a folytatáshoz',askT:'Hadd köszöntselek a neveden. Hogy hívnak?',nameP:'A neved',start:'Kezdés',chg:'Név és nyelv módosítása',defL:'A nyelved',makeDef:'Legyen ez az alapértelmezett nyelvem',isDef:'Alapértelmezett',defSet:'Az alapértelmezett nyelv elmentve.',langNoMic:'Ezen a nyelven nincs hangfelismerés, kérlek, írj.',wel0:'Jó reggelt',wel1:'Jó napot',wel2:'Jó estét',
-  chats:"Csevegések",chNew:"Új csevegés indítása",chMove:"Ez a beszélgetés kerüljön a csevegések közé",chMoveSub:"{a} ⇄ {b} · mások csatlakozást kérhetnek",chFrom:"Honnan",chTo:"Hová",chAny:"Minden nyelv",chNone:"Ezeken a nyelveken nincs nyitott csevegés. Indítsd el az elsőt!",chPeople:"{n} fő",chTopic:"Téma (nem kötelező)",chTalkTo:"A nyelv, amelyen beszélgetni szeretnél",chStart:"Indítás",chNick:"A neved a csevegésekben",chWait:"Várakozás, hogy {n} beengedjen…",chDenied:"A kérésedet nem fogadták el.",chNoAns:"Nem jött válasz. Próbálj egy másik csevegést.",chJoined:"Csatlakoztál a csevegéshez.",chWants:"{n} ({l}) csatlakozni szeretne",chAccept:"Beengedés",chReject:"Elutasítás",chJoinedX:"{n} csatlakozott",chLeftX:"{n} kilépett",chKickedX:"{n} el lett távolítva",chKickedMe:"Eltávolítottak ebből a csevegésből.",chClosed:"Ez a csevegés véget ért.",chEnd:"Befejezés",chLeave:"Kilépés",chMsg:"Írj egy üzenetet…",chMembers:"A csevegés résztvevői",chMute:"Némítás",chUnmute:"Némítás feloldása",chKick:"Eltávolítás",chYou:"te",chHost:"indította",chOff:"Nem érhető el a csevegőszerver",chRe:"Újracsatlakozás a csevegőszerverhez…",chSay:"Üzenetek felolvasása",chOrig:"Eredeti:",chHostGone:"A csevegést indító személy kilépett.",chCreated:"A csevegés megnyílt. Mások látják a listában, és csatlakozást kérhetnek.",chMine:"tiéd",chMuted:"Némítva",chTrFail:'Nem sikerült lefordítani. Koppints az újrapróbáláshoz.',chTapView:"Fotó · koppints a megtekintéshez",chImgFail:"A fotót nem sikerült előkészíteni.",chSave:"Mentés",chPhoto:"Fotó"},
+  chats:"Csevegések",chNew:"Új csevegés indítása",chMove:"Ez a beszélgetés kerüljön a csevegések közé",chMoveSub:"{a} ⇄ {b} · mások csatlakozást kérhetnek",chFrom:"Honnan",chTo:"Hová",chAny:"Minden nyelv",chNone:"Ezeken a nyelveken nincs nyitott csevegés. Indítsd el az elsőt!",chPeople:"{n} fő",chTopic:"Téma (nem kötelező)",chTalkTo:"A nyelv, amelyen beszélgetni szeretnél",chStart:"Indítás",chNick:"A neved a csevegésekben",chWait:"Várakozás, hogy {n} beengedjen…",chDenied:"A kérésedet nem fogadták el.",chNoAns:"Nem jött válasz. Próbálj egy másik csevegést.",chJoined:"Csatlakoztál a csevegéshez.",chWants:"{n} ({l}) csatlakozni szeretne",chAccept:"Beengedés",chReject:"Elutasítás",chJoinedX:"{n} csatlakozott",chLeftX:"{n} kilépett",chKickedX:"{n} el lett távolítva",chKickedMe:"Eltávolítottak ebből a csevegésből.",chClosed:"Ez a csevegés véget ért.",chEnd:"Befejezés",chLeave:"Kilépés",chMsg:"Írj egy üzenetet…",chMembers:"A csevegés résztvevői",chMute:"Némítás",chUnmute:"Némítás feloldása",chKick:"Eltávolítás",chYou:"te",chHost:"indította",chOff:"Nem érhető el a csevegőszerver",chRe:"Újracsatlakozás a csevegőszerverhez…",chSay:"Üzenetek felolvasása",chOrig:"Eredeti:",chHostGone:"A csevegést indító személy kilépett.",chCreated:"A csevegés megnyílt. Mások látják a listában, és csatlakozást kérhetnek.",chMine:"tiéd",chMuted:"Némítva",chTrFail:'Nem sikerült lefordítani. Koppints az újrapróbáláshoz.',chTapView:"Fotó · koppints a megtekintéshez",chImgFail:"A fotót nem sikerült előkészíteni.",chSave:"Mentés",glFail:"A Google élő fordítás nem érhető el, a szokásos fordítás működik.",glKey:"A Gemini-kulcs nem működött. A szokásos fordítás működik.",chPhoto:"Fotó"},
  en:{w:['TAP','TALK']},
  de:{leftMe:'Sie haben das Gespräch verlassen.',micfail:'Das Mikrofon ist nicht gestartet, bitte erneut tippen.',quiet:'Ich habe nichts gehört, bitte erneut tippen.',perm:'Das Mikrofon ist nicht erlaubt. Bitte unten schreiben.',ended:'Das Gespräch wurde beendet. Vielen Dank!',leave:'Verlassen',leaveSure:'Wirklich verlassen? Bitte erneut tippen.',qr:'Scannen und vom eigenen Handy sprechen',qrT:'Scannen Sie den Code mit Ihrer Handykamera, um das Gespräch auf Ihrem eigenen Handy fortzusetzen.',on:'Ihr Handy ist verbunden',inv:'{n} hat Sie zum Gespräch eingeladen',join:'Beitreten',jn:'Was Sie sagen, wird für {n} übersetzt, und was {n} sagt, hören Sie in Ihrer Sprache.',conn:'Verbunden',lost:'Keine Verbindung',back:'Rückübersetzt:',warn:' Die Bedeutung hat sich vielleicht verändert.',off:'Keine Internetverbindung, Übersetzung nicht möglich.',tap:'Irgendwo tippen',pill:'Sprechen',w:['TIPPEN','SPRECHEN'],tip:'Zum Antworten tippen Sie auf das Mikrofon auf Ihrer Seite und sprechen Sie.',listen:'Ich höre zu…',stop:'Fertig',work:'Übersetze…',ph:'Hier schreiben…',send:'Senden',
   empty:'Tippen Sie irgendwo auf diese Seite und sprechen Sie. Ihr Gegenüber hört die Übersetzung in seiner Sprache.',err:'Übersetzung fehlgeschlagen. Bitte erneut versuchen.',hint:'Kein Mikrofon? Tippen Sie ins Textfeld und nutzen Sie das Mikrofon der Tastatur.',kbd:'Mikrofon der Tastatur ↓',
   wait:'Warte auf Verbindung…',endB:'Beenden',endSure:'Sicher?',endDone:'Gespräch beendet. Der alte QR-Code funktioniert nicht mehr.',left:'Die andere Person hat das Gespräch verlassen.',backMe:'Gesendet:',warnMe:' Die Bedeutung hat sich vielleicht verändert. Tippe auf deine Nachricht, um sie zu korrigieren.',peerOn:'Die andere Person ist verbunden',cancel:'Abbrechen',fixTr:'Korrigieren und übersetzen',
   welcome:'Willkommen!',welcomeN:'Willkommen, {n}!',go:'Zum Fortfahren tippen',askT:'Ich möchte dich mit deinem Namen begrüßen. Wie heißt du?',nameP:'Dein Name',start:'Los',chg:'Name und Sprache ändern',defL:'Deine Sprache',makeDef:'Als meine Standardsprache festlegen',isDef:'Standard',defSet:'Standardsprache gespeichert.',langNoMic:'Für diese Sprache gibt es keine Spracheingabe. Bitte schreib.',wel0:'Guten Morgen',wel1:'Guten Tag',wel2:'Guten Abend',
-  chats:"Chats",chNew:"Neuen Chat starten",chMove:"Dieses Gespräch in die Chats verschieben",chMoveSub:"{a} ⇄ {b} · andere können um Beitritt bitten",chFrom:"Von",chTo:"Nach",chAny:"Alle Sprachen",chNone:"Keine offenen Chats in diesen Sprachen. Starte den ersten!",chPeople:"{n} Personen",chTopic:"Thema (optional)",chTalkTo:"Sprache, in der du dich unterhalten möchtest",chStart:"Starten",chNick:"Dein Name in Chats",chWait:"Warte, bis {n} dich hereinlässt…",chDenied:"Deine Anfrage wurde nicht angenommen.",chNoAns:"Keine Antwort. Versuch einen anderen Chat.",chJoined:"Du bist dem Chat beigetreten.",chWants:"{n} ({l}) möchte beitreten",chAccept:"Hereinlassen",chReject:"Ablehnen",chJoinedX:"{n} ist beigetreten",chLeftX:"{n} hat den Chat verlassen",chKickedX:"{n} wurde entfernt",chKickedMe:"Du wurdest aus diesem Chat entfernt.",chClosed:"Dieser Chat ist beendet.",chEnd:"Beenden",chLeave:"Verlassen",chMsg:"Nachricht schreiben…",chMembers:"Personen im Chat",chMute:"Stummschalten",chUnmute:"Ton an",chKick:"Entfernen",chYou:"du",chHost:"hat gestartet",chOff:"Chat-Server nicht erreichbar",chRe:"Verbindung zum Chat-Server wird wiederhergestellt…",chSay:"Nachrichten vorlesen",chOrig:"Original:",chHostGone:"Die Person, die den Chat gestartet hat, ist gegangen.",chCreated:"Chat geöffnet. Andere sehen ihn in der Liste und können um Beitritt bitten.",chMine:"deiner",chMuted:"Stumm",chTrFail:'Übersetzung fehlgeschlagen. Zum erneuten Versuch tippen.',chTapView:"Foto · zum Ansehen tippen",chImgFail:"Das Foto konnte nicht vorbereitet werden.",chSave:"Speichern",chPhoto:"Foto"},
+  chats:"Chats",chNew:"Neuen Chat starten",chMove:"Dieses Gespräch in die Chats verschieben",chMoveSub:"{a} ⇄ {b} · andere können um Beitritt bitten",chFrom:"Von",chTo:"Nach",chAny:"Alle Sprachen",chNone:"Keine offenen Chats in diesen Sprachen. Starte den ersten!",chPeople:"{n} Personen",chTopic:"Thema (optional)",chTalkTo:"Sprache, in der du dich unterhalten möchtest",chStart:"Starten",chNick:"Dein Name in Chats",chWait:"Warte, bis {n} dich hereinlässt…",chDenied:"Deine Anfrage wurde nicht angenommen.",chNoAns:"Keine Antwort. Versuch einen anderen Chat.",chJoined:"Du bist dem Chat beigetreten.",chWants:"{n} ({l}) möchte beitreten",chAccept:"Hereinlassen",chReject:"Ablehnen",chJoinedX:"{n} ist beigetreten",chLeftX:"{n} hat den Chat verlassen",chKickedX:"{n} wurde entfernt",chKickedMe:"Du wurdest aus diesem Chat entfernt.",chClosed:"Dieser Chat ist beendet.",chEnd:"Beenden",chLeave:"Verlassen",chMsg:"Nachricht schreiben…",chMembers:"Personen im Chat",chMute:"Stummschalten",chUnmute:"Ton an",chKick:"Entfernen",chYou:"du",chHost:"hat gestartet",chOff:"Chat-Server nicht erreichbar",chRe:"Verbindung zum Chat-Server wird wiederhergestellt…",chSay:"Nachrichten vorlesen",chOrig:"Original:",chHostGone:"Die Person, die den Chat gestartet hat, ist gegangen.",chCreated:"Chat geöffnet. Andere sehen ihn in der Liste und können um Beitritt bitten.",chMine:"deiner",chMuted:"Stumm",chTrFail:'Übersetzung fehlgeschlagen. Zum erneuten Versuch tippen.',chTapView:"Foto · zum Ansehen tippen",chImgFail:"Das Foto konnte nicht vorbereitet werden.",chSave:"Speichern",glFail:"Google-Liveübersetzung nicht erreichbar, die normale Übersetzung wird verwendet.",glKey:"Der Gemini-Schlüssel hat nicht funktioniert. Die normale Übersetzung wird verwendet.",chPhoto:"Foto"},
  tr:{leftMe:'Sohbetten ayrıldınız.',micfail:'Mikrofon başlamadı, tekrar dokun.',quiet:'Ses duyulmadı, tekrar dokun.',perm:'Mikrofon izni yok. Aşağıya yazabilirsin.',ended:'Sohbet sona erdi. Teşekkürler!',leave:'Ayrıl',leaveSure:'Ayrılmak istiyor musunuz? Tekrar dokunun.',qr:'Kendi telefonunuzdan konuşmak için okutun',qrT:'Telefonunuzun kamerasıyla okutun, sohbete kendi telefonunuzdan devam edin.',on:'Telefonunuz bağlandı',inv:'{n} sizi sohbete davet etti',join:'Katıl',jn:'Söyledikleriniz {n} için çevrilir, {n} ne söylerse kendi dilinizde duyarsınız.',conn:'Bağlı',lost:'Bağlantı yok',back:'Geri çeviri:',warn:' Anlam değişmiş olabilir.',off:'İnternet bağlantısı yok, çeviri yapılamadı.',tap:'Her yere dokun, konuş',pill:'Konuş',w:['BAS','KONUŞ'],tip:'Cevap vermek için kendi tarafınızdaki mikrofona dokunup konuşun.',listen:'Dinliyorum…',stop:'Bitir',work:'Çevriliyor…',ph:'Buraya yaz…',send:'Gönder',
   empty:'Bu tarafta herhangi bir yere dokunup konuşun. Karşınızdaki kişi çeviriyi kendi dilinde duyar.',err:'Çeviri yapılamadı. Tekrar dene.',hint:'Mikrofon çalışmıyor mu? Kutuya dokun ve klavyedeki mikrofon tuşuyla konuş.',kbd:'Klavyedeki mikrofona bas ↓',
   wait:'Bağlantı bekleniyor…',endB:'Bitir',endSure:'Emin misin?',endDone:'Sohbet bitti. Eski QR kod artık çalışmaz.',left:'Karşı taraf sohbetten ayrıldı.',backMe:'Karşıya giden:',warnMe:' Anlam değişmiş olabilir, düzeltmek için mesajına dokun.',peerOn:'Karşı taraf bağlı',cancel:'Vazgeç',fixTr:'Düzelt ve çevir',
   welcome:'Hoş geldin!',welcomeN:'Hoş geldin, {n}!',go:'Devam etmek için dokun',askT:'Seni adınla selamlayayım. Adın ne?',nameP:'Adın',start:'Başla',chg:'İsmi ve dili değiştir',defL:'Dilin',makeDef:'Varsayılan dilim yap',isDef:'Varsayılan',defSet:'Varsayılan dil kaydedildi.',langNoMic:'Bu dilde sesle konuşma desteklenmiyor, yazarak kullan.',wel0:'Günaydın',wel1:'Tünaydın',wel2:'İyi akşamlar',
-  chats:"Sohbetler",chNew:"Yeni sohbet başlat",chMove:"Bu konuşmayı sohbetlere taşı",chMoveSub:"{a} ⇄ {b} · başkaları katılmak için istek gönderebilir",chFrom:"Kimden",chTo:"Kime",chAny:"Tüm diller",chNone:"Bu dillerde açık sohbet yok. İlkini sen başlat!",chPeople:"{n} kişi",chTopic:"Konu (isteğe bağlı)",chTalkTo:"Konuşmak istediğin dil",chStart:"Başlat",chNick:"Sohbetlerdeki adın",chWait:"{n} seni içeri alsın diye bekleniyor…",chDenied:"İsteğin kabul edilmedi.",chNoAns:"Cevap gelmedi. Başka bir sohbet dene.",chJoined:"Sohbete katıldın.",chWants:"{n} ({l}) katılmak istiyor",chAccept:"Kabul et",chReject:"Reddet",chJoinedX:"{n} katıldı",chLeftX:"{n} ayrıldı",chKickedX:"{n} çıkarıldı",chKickedMe:"Bu sohbetten çıkarıldın.",chClosed:"Bu sohbet sona erdi.",chEnd:"Bitir",chLeave:"Ayrıl",chMsg:"Mesaj yaz…",chMembers:"Sohbettekiler",chMute:"Sustur",chUnmute:"Susturmayı kaldır",chKick:"Çıkar",chYou:"sen",chHost:"başlatan",chOff:"Sohbet sunucusuna bağlanılamıyor",chRe:"Sohbet sunucusuna yeniden bağlanılıyor…",chSay:"Mesajları sesli oku",chOrig:"Orijinal:",chHostGone:"Sohbeti başlatan kişi ayrıldı.",chCreated:"Sohbet açıldı. Başkaları listede görüp katılmak için istek gönderebilir.",chMine:"senin",chMuted:"Susturuldu",chTrFail:'Çevrilemedi. Tekrar denemek için dokun.',chTapView:"Fotoğraf · görmek için dokun",chImgFail:"Fotoğraf hazırlanamadı.",chSave:"Kaydet",chPhoto:"Fotoğraf"}};
+  chats:"Sohbetler",chNew:"Yeni sohbet başlat",chMove:"Bu konuşmayı sohbetlere taşı",chMoveSub:"{a} ⇄ {b} · başkaları katılmak için istek gönderebilir",chFrom:"Kimden",chTo:"Kime",chAny:"Tüm diller",chNone:"Bu dillerde açık sohbet yok. İlkini sen başlat!",chPeople:"{n} kişi",chTopic:"Konu (isteğe bağlı)",chTalkTo:"Konuşmak istediğin dil",chStart:"Başlat",chNick:"Sohbetlerdeki adın",chWait:"{n} seni içeri alsın diye bekleniyor…",chDenied:"İsteğin kabul edilmedi.",chNoAns:"Cevap gelmedi. Başka bir sohbet dene.",chJoined:"Sohbete katıldın.",chWants:"{n} ({l}) katılmak istiyor",chAccept:"Kabul et",chReject:"Reddet",chJoinedX:"{n} katıldı",chLeftX:"{n} ayrıldı",chKickedX:"{n} çıkarıldı",chKickedMe:"Bu sohbetten çıkarıldın.",chClosed:"Bu sohbet sona erdi.",chEnd:"Bitir",chLeave:"Ayrıl",chMsg:"Mesaj yaz…",chMembers:"Sohbettekiler",chMute:"Sustur",chUnmute:"Susturmayı kaldır",chKick:"Çıkar",chYou:"sen",chHost:"başlatan",chOff:"Sohbet sunucusuna bağlanılamıyor",chRe:"Sohbet sunucusuna yeniden bağlanılıyor…",chSay:"Mesajları sesli oku",chOrig:"Orijinal:",chHostGone:"Sohbeti başlatan kişi ayrıldı.",chCreated:"Sohbet açıldı. Başkaları listede görüp katılmak için istek gönderebilir.",chMine:"senin",chMuted:"Susturuldu",chTrFail:'Çevrilemedi. Tekrar denemek için dokun.',chTapView:"Fotoğraf · görmek için dokun",chImgFail:"Fotoğraf hazırlanamadı.",chSave:"Kaydet",glFail:"Google canlı çeviriye ulaşılamadı, normal çeviri kullanılıyor.",glKey:"Gemini anahtarı çalışmadı. Normal çeviri kullanılıyor.",chPhoto:"Fotoğraf"}};
 /* ready-made phrases: greeting of the time of day (g0-g2) and everyday sentences (p0-p7), hand written for four languages */
 const PHR={tr:['Günaydın!','Tünaydın!','İyi akşamlar!','Teşekkür ederim.','Evet.','Hayır.','Anlamadım, tekrar eder misiniz?','Daha yavaş konuşur musunuz?','Bir dakika lütfen.','Bu ne kadar?','Hoşça kalın!'],
  hu:['Jó reggelt!','Jó napot!','Jó estét!','Köszönöm.','Igen.','Nem.','Nem értem, megismételné?','Lassabban beszélne, kérem?','Egy pillanat, kérem!','Mennyibe kerül?','Viszontlátásra!'],
@@ -641,7 +648,7 @@ function render(){
    if(m.busy)return `<div class="b them">${DOTS}</div>`;
    if(m.err)return `<div class="b them err">${m.off?T.off:T.err}</div>`;
    return `<div class="b them${i===lastThem?' last':''}" data-i="${i}"><span>${esc(textFor(m,l))}</span><button class="say" aria-label="▶"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button></div>`}).join('');
-  if(live){const t=(live.text+' '+live.partial).trim();h+=live.side===s?`<div class="b me live">${t?esc(t):DOTS}</div>`:`<div class="b them">${DOTS}</div>`}
+  if(live){const t=(live.text+' '+live.partial).trim();h+=live.side===s?`<div class="b me live">${t?esc(t):DOTS}</div>`:`<div class="b them${live.out?' glv':''}">${live.out?esc(live.out):DOTS}</div>`}
   if(pending)h+=pending.side===s?`<div class="b me">${esc(pending.text)}</div>`:`<div class="b them">${DOTS}</div>`;
   const el=$('#m-'+s);
   if(!(s==='tr'&&editing!=null&&el.querySelector('form.edit'))){el.innerHTML=h;if(!(s==='tr'&&editing!=null))el.scrollTop=el.scrollHeight}
@@ -736,7 +743,7 @@ let hadTap=false; /* iPhone gives a web app no sound at all until the first touc
 let audEl=null,elOK=false,ttsSeq=0,ttsBad=0,ttsBadAt=0;
 /* remembered once Google's voice has really played on this phone; until then the phone's own voice is used where a first sound must not fail */
 let ttsOK=load('tercuman.ttsok',0),voiceUsed='';
-function voiceNote(v){voiceUsed=v;try{const e=$('#ver2');if(e)e.textContent='Sürüm '+APP_VERSION+' · Ses: '+(v==='g'?'Google':'telefon')}catch(e){}}
+function voiceNote(v){voiceUsed=v;try{const e=$('#ver2');if(e)e.textContent='Sürüm '+APP_VERSION+' · Ses: '+(v==='gl'?'Google canlı çeviri':v==='g'?'Google':'telefon')}catch(e){}}
 const SILENT='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 function wake(e){
  if(e&&e.isTrusted===false)return;hadTap=true;
@@ -846,13 +853,99 @@ speak(m[t],t)}}
 /* ---------- speech in ---------- */
 /* the microphone never stays open on its own: it closes 1.7 s after the last word, or after 6 s if nothing was said */
 function arm(){clearTimeout(silT);if(!live||live.stopping)return;
- if(live.text||live.partial)silT=setTimeout(stopListen,1700);
+ if(live.text||live.partial)silT=setTimeout(stopListen,live.eng==='g'?2300:1700);
  else silT=setTimeout(()=>{if(live&&!live.text&&!live.partial&&!live.stopping){toast(live.side,'quiet');stopListen()}},6000)}
 function bump(){arm();render()}
 function noMic(side){if(side!=='tr')return;document.body.classList.add('nomic');const i=$('#in-tr');i.focus();i.placeholder=L[ME].kbd}
+
+/* ---------- Google live translation (Gemini 3.5 Live Translate) on my phone ----------
+   With my own free Gemini key saved on this phone, face-to-face speech goes straight to Google's live
+   translation model: the microphone streams while the person speaks, the translated voice streams back
+   a few seconds behind, in a natural voice that keeps the speaker's tone. Both transcripts appear as bubbles.
+   Without a key, offline, or if Google cannot be reached, the usual way (phone recognition + translation)
+   is used, so nothing stops working. */
+const GL={key:load('tercuman.gkey',''),fail:0,ws:null,ctx:null,stream:null,ready:false,q:[],lastOut:0,skip:false};
+const glUrl=()=>{let u='';try{u=localStorage.getItem('tercuman.gurl')||''}catch(e){}return(u||'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent')+'?key='+encodeURIComponent(GL.key)};
+const glOn=()=>!!GL.key&&ROLE==='host'&&!GL.skip&&GL.fail<2&&navigator.onLine!==false&&!!(navigator.mediaDevices&&window.WebSocket&&window.AudioWorkletNode);
+const glCode=l=>({zh:'zh-Hans',pt:'pt-PT',tl:'fil'}[l]||l);
+/* microphone -> 16 kHz, 16-bit samples in 100 ms pieces, as the model wants them */
+const GL_WORKLET=`class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.p=0;this.a=0;this.c=0;this.b=new Int16Array(1600);this.n=0}
+process(i){const x=i[0]&&i[0][0];if(!x)return true;for(let k=0;k<x.length;k++){this.a+=x[k];this.c++;this.p++;if(this.p>=this.r){this.p-=this.r;let v=this.a/this.c;this.a=0;this.c=0;v=v<-1?-1:v>1?1:v;this.b[this.n++]=v<0?v*32768:v*32767;
+if(this.n===1600){this.port.postMessage(this.b.buffer.slice(0));this.n=0}}}return true}}registerProcessor('pcm16',P)`;
+const ab64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+function glClose(){
+ const ws=GL.ws;GL.ws=null;GL.ready=false;GL.q=[];
+ try{ws&&ws.close()}catch(e){}
+ try{GL.stream&&GL.stream.getTracks().forEach(t=>t.stop())}catch(e){}GL.stream=null;
+ try{GL.ctx&&GL.ctx.close()}catch(e){}GL.ctx=null;
+}
+/* the translated voice: 24 kHz pieces queued one after the other through the loud, clean sound chain */
+function glPlay(b64){
+ const a=acMake();if(!a)return;if(a.state!=='running')try{a.resume()}catch(e){}
+ const bin=atob(b64),n=bin.length>>1,f=new Float32Array(n);
+ for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;f[i]=v/32768}
+ const buf=a.createBuffer(1,n,24000);buf.copyToChannel(f,0);
+ const s=a.createBufferSource();s.buffer=buf;s.connect(acIn);
+ const t=Math.max(a.currentTime+.04,GL.pt||0);s.start(t);GL.pt=t+buf.duration;voiceNote('gl');
+}
+async function glStart(side){
+ const src=lang(side),tgt=lang(side==='tr'?'far':'tr');
+ const my=live={side,text:'',partial:'',eng:'g',out:'',src,tgt};render();arm();maxT=setTimeout(stopListen,60000);
+ acMake();try{AC.resume()}catch(e){}speakingLang=null;GL.pt=0;GL.lastOut=0;
+ /* when the other person is connected on their own phone, their language is spoken there, not here */
+ my.mute=tgt!==ME&&peerOn();
+ const fail=(why)=>{if(my.done)return;my.done=true;glClose();
+  if(why==='key'){GL.fail=2;toast(side,'glKey')}else{GL.fail++;toast(side,'glFail')}
+  if(live===my){live=null;GL.skip=true;const t=my.text.trim();if(t){render();send(side,t)}else startListen(side);GL.skip=false}};
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+  if(live!==my){stream.getTracks().forEach(t=>t.stop());return}
+  GL.stream=stream;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();GL.ctx=ctx;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([GL_WORKLET],{type:'text/javascript'})));
+  const node=new AudioWorkletNode(ctx,'pcm16'),mute=ctx.createGain();mute.gain.value=0;
+  ctx.createMediaStreamSource(stream).connect(node);node.connect(mute);mute.connect(ctx.destination);
+  const ws=new WebSocket(glUrl());GL.ws=ws;
+  const st=setTimeout(()=>{if(!GL.ready)fail('timeout')},7000);
+  ws.onopen=()=>ws.send(JSON.stringify({setup:{model:'models/gemini-3.5-live-translate-preview',generationConfig:{responseModalities:['AUDIO'],inputAudioTranscription:{},outputAudioTranscription:{},translationConfig:{targetLanguageCode:glCode(tgt),echoTargetLanguage:false}}}}));
+  ws.onmessage=async e=>{
+   let t=e.data;if(t instanceof Blob)t=await t.text();else if(t instanceof ArrayBuffer)t=new TextDecoder().decode(t);
+   let o;try{o=JSON.parse(t)}catch(_){return}
+   if(o.setupComplete){clearTimeout(st);GL.ready=true;const q=GL.q.splice(0);q.forEach(b=>ws.send(JSON.stringify({realtimeInput:{audio:{data:ab64(b),mimeType:'audio/pcm;rate=16000'}}})));return}
+   if(o.error){fail(/key|auth|permission/i.test(JSON.stringify(o.error))?'key':'error');return}
+   const sc=o.serverContent;if(!sc)return;
+   if(sc.inputTranscription&&sc.inputTranscription.text&&!my.stopping){my.text+=sc.inputTranscription.text;if(live===my)bump()}
+   if(sc.outputTranscription&&sc.outputTranscription.text){my.out+=sc.outputTranscription.text;GL.lastOut=Date.now();render()}
+   if(sc.modelTurn&&sc.modelTurn.parts)for(const p of sc.modelTurn.parts)if(p.inlineData&&p.inlineData.data){GL.lastOut=Date.now();if(!my.mute){speakingLang=tgt;glPlay(p.inlineData.data)}}
+  };
+  ws.onclose=e=>{if(!GL.ready&&!my.done)fail(/key|auth|permission/i.test(e.reason||'')||e.code===1008||e.code===1007?'key':'closed')};
+  node.port.onmessage=e=>{if(my.stopping||my.done)return;if(GL.ready&&ws.readyState===1)ws.send(JSON.stringify({realtimeInput:{audio:{data:ab64(e.data),mimeType:'audio/pcm;rate=16000'}}}));else if(GL.q.length<60)GL.q.push(e.data)};
+ }catch(e){fail('mic')}
+}
+/* the person stopped: the microphone closes, the translation still on its way is waited for, then the
+   conversation gets both texts; the voice was already heard, so it is not read out again */
+function glStop(){
+ const my=live;if(!my||my.eng!=='g')return;my.stopping=true;render();
+ try{GL.stream&&GL.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+ try{GL.ws&&GL.ws.readyState===1&&GL.ws.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}}))}catch(e){}
+ const t0=Date.now();
+ const w=setInterval(()=>{const now=Date.now(),played=!AC||AC.currentTime>=(GL.pt||0)-.05;
+  if(my.done){clearInterval(w);return}
+  if((my.out&&now-GL.lastOut>1500&&played)||(!my.out&&now-t0>4500)||now-t0>15000){clearInterval(w);glFinish(my)}},250);
+}
+function glFinish(my){
+ if(my.done)return;my.done=true;glClose();speakingLang=null;
+ if(live===my)live=null;clearTimeout(silT);clearTimeout(maxT);clearTimeout(stopT);
+ const text=my.text.trim(),out=my.out.trim();
+ if(!text){render();return}
+ if(!out){send(my.side,text);return}
+ const m={from:my.src,glive:true};m[my.src]=text;m[my.tgt]=out;
+ push(m);if(my.mute)speakMsg(m);backfill(m);
+}
 function startListen(side){
  if(editing!=null){editing=null;editDraft=''}
  stopSpeak();unlock();
+ if(glOn()){glStart(side);return}
  if(dict){
   live={side,text:'',partial:'',eng:'dict'};render();arm();
   let p;try{p=dict.start()}catch(e){p=Promise.reject(e)}
@@ -921,6 +1014,7 @@ let toastT={};
 function toast(side,key){const el=$('#toast-'+side);if(!el)return;const T=L[lang(side)];el.textContent=T[key]||key;el.hidden=false;clearTimeout(toastT[side]);toastT[side]=setTimeout(()=>{el.hidden=true},3500)}
 function stopListen(){
  clearTimeout(silT);clearTimeout(maxT);if(!live)return;
+ if(live.eng==='g'){glStop();return}
  if(live.stopping){finish();return}
  live.stopping=true;render();
  stopT=setTimeout(finish,1200);
@@ -930,6 +1024,7 @@ function stopListen(){
 }
 function finish(){
  clearTimeout(silT);clearTimeout(maxT);clearTimeout(stopT);if(!live)return;
+ if(live.eng==='g'){glStop();return}
  const side=live.side,t=(live.text+' '+live.partial).trim();live=null;
  if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}
  if(IOSDEV&&nativeOK&&SR)releaseMic();else audioMode('auto');
@@ -1071,6 +1166,11 @@ let clrT=0;$('#bClr').onclick=function(){
 /* ending the conversation: the guest's link is closed for good (a kept "end" note waits on the server for anyone
    who opens the old link later), the conversation goes to history and a fresh QR code is made for the next person */
 $('#bShare').onclick=shareLink;
+/* saving the key: empty switches Google live translation off */
+function gState(){const e=$('#gState');if(!e)return;e.textContent=GL.key?(GL.fail>=2?'Anahtar çalışmadı, normal çeviri kullanılıyor.':'Açık: yüz yüze konuşmada Google canlı çeviri kullanılıyor.'):'Kapalı: normal çeviri kullanılıyor.';$('#gKey').value=GL.key?'••••••••'+GL.key.slice(-4):''}
+$('#gSave').onclick=()=>{const v=$('#gKey').value.trim();if(v.startsWith('••'))return;GL.key=v;GL.fail=0;save('tercuman.gkey',v);gState()};
+$('#gKey').onfocus=e=>{if(e.target.value.startsWith('••'))e.target.value=''};
+gState();
 let endT=0;$('#bEnd').onclick=function(){
  const M=L[ME];if(this.classList.contains('arm')){clearTimeout(endT);this.classList.remove('arm');this.textContent=M.endB;endSession()}
  else{this.classList.add('arm');this.textContent=M.endSure;endT=setTimeout(()=>{this.classList.remove('arm');this.textContent=L[ME].endB},3000)}
@@ -2126,7 +2226,7 @@ $('#chFile').onchange=async e=>{
 $('#chForm').onsubmit=e=>{e.preventDefault();const i=$('#chIn'),v=i.value;i.value='';chSend(v)};
 
 if(window.__test)window.__app={CH,chReconnect,webTr,speak,state:()=>({live:!!live,rec:!!rec,nativeOK,dict:!!dict})};
-const APP_VERSION='2.0.7';
+const APP_VERSION='2.1.0';
 $('#ver').textContent='v'+APP_VERSION;$('#cver').textContent='v'+APP_VERSION;$('#ver2').textContent='Sürüm '+APP_VERSION;if(voiceUsed)voiceNote(voiceUsed);
 function netState(){$('#net').hidden=navigator.onLine!==false}
 window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
