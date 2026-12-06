@@ -384,7 +384,7 @@ button.ln{display:block;width:100%;text-align:start}
 .gset small{font-size:12.5px;opacity:.75;line-height:1.4}.gset a{color:inherit;font-weight:700}
 .grow{display:flex;gap:8px}.grow input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid light-dark(#d9dce1,#2d3137);background:transparent;color:inherit}
 .grow button{padding:9px 14px;border-radius:10px;background:#1b1b1b;color:#fff;font-weight:800}
-#gState{font-size:13px;font-weight:700}
+#gState{font-size:13px;font-weight:700;overflow-wrap:anywhere}
 .b.them.glv{opacity:.9}
 .pact[hidden],#srch[hidden],#pBack[hidden]{display:none!important}
 .pnote{font-size:13px;opacity:.65;text-align:center;margin:10px 0 0}
@@ -506,7 +506,7 @@ button.ln{display:block;width:100%;text-align:start}
  <div class="pact" id="pact" hidden><button id="pShare">Paylaş</button><button id="pCopy">Kopyala</button><button id="pDel">Sil</button></div>
  <p id="pst" aria-live="polite"></p>
  <div class="plist" id="plist"></div>
- <div class="gset" id="gset"><b>Google canlı çeviri</b><small>Yüz yüze konuşmada çeviri ve ses, Google Çeviri'deki canlı çeviri modeliyle yapılır: daha akıcı ve daha doğal. Ücretsiz anahtarı <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>'dan al ve buraya yapıştır. Anahtar sadece bu telefonda saklanır. Ücretsiz kullanımda Google konuşmaları ürünlerini geliştirmek için kullanabilir.</small><div class="grow"><input id="gKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı"><button id="gSave">Kaydet</button></div><span id="gState"></span></div>
+ <div class="gset" id="gset"><b>Google canlı çeviri</b><small>Yüz yüze konuşmada çeviri ve ses, Google Çeviri'deki canlı çeviri modeliyle yapılır: daha akıcı ve daha doğal. Ücretsiz anahtarı <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>'dan al ve buraya yapıştır. Anahtar sadece bu telefonda saklanır. Ücretsiz kullanımda Google konuşmaları ürünlerini geliştirmek için kullanabilir.</small><div class="grow"><input id="gKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı"><button id="gSave">Kaydet</button><button id="gTest">Test et</button></div><span id="gState"></span></div>
  <p class="pnote">Geçmiş sadece bu cihazda, bu tarayıcıda saklanır. Önemli bir konuşmayı Paylaş ile Notlar'a ya da kendinize gönderin. <span id="ver2"></span></p>
 </div>
 
@@ -864,8 +864,11 @@ function noMic(side){if(side!=='tr')return;document.body.classList.add('nomic');
    a few seconds behind, in a natural voice that keeps the speaker's tone. Both transcripts appear as bubbles.
    Without a key, offline, or if Google cannot be reached, the usual way (phone recognition + translation)
    is used, so nothing stops working. */
-const GL={key:load('tercuman.gkey',''),fail:0,ws:null,ctx:null,stream:null,ready:false,q:[],lastOut:0,skip:false};
+const GL={key:load('tercuman.gkey',''),fail:0,err:'',ws:null,ctx:null,stream:null,ready:false,q:[],lastOut:0,skip:false};
 const glUrl=()=>{let u='';try{u=localStorage.getItem('tercuman.gurl')||''}catch(e){}return(u||'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent')+'?key='+encodeURIComponent(GL.key)};
+const glSetup=tgt=>({setup:{model:'models/gemini-3.5-live-translate-preview',generationConfig:{responseModalities:['AUDIO'],inputAudioTranscription:{},outputAudioTranscription:{},translationConfig:{targetLanguageCode:glCode(tgt),echoTargetLanguage:false}}}});
+/* what Google said, in plain Turkish first, then Google's own words so the real cause is never hidden */
+const glWhy=m=>{m=String(m||'').trim();const h=/API key not valid|API_KEY_INVALID|invalid api key/i.test(m)?'Anahtar geçersiz, kopyalarken eksik kalmış olabilir.':/prepayment|billing|credits|payment/i.test(m)?'Google bu anahtar için ödeme ya da kredi istiyor.':/quota|RESOURCE_EXHAUSTED|rate limit/i.test(m)?'Ücretsiz kullanım sınırı doldu.':/location|region|country|not available in your/i.test(m)?'Google bu modeli bulunduğun bölgede açmıyor.':/not found|not supported|is not available/i.test(m)?'Bu anahtarda canlı çeviri modeli açık değil.':/permission|denied|forbidden|unauthori/i.test(m)?'Bu anahtarın canlı çeviriye izni yok.':'';return h?(m?h+' ('+m+')':h):m};
 const glOn=()=>!!GL.key&&ROLE==='host'&&!GL.skip&&GL.fail<2&&navigator.onLine!==false&&!!(navigator.mediaDevices&&window.WebSocket&&window.AudioWorkletNode);
 const glCode=l=>({zh:'zh-Hans',pt:'pt-PT',tl:'fil'}[l]||l);
 /* microphone -> 16 kHz, 16-bit samples in 100 ms pieces, as the model wants them */
@@ -894,8 +897,8 @@ async function glStart(side){
  acMake();try{AC.resume()}catch(e){}speakingLang=null;GL.pt=0;GL.lastOut=0;
  /* when the other person is connected on their own phone, their language is spoken there, not here */
  my.mute=tgt!==ME&&peerOn();
- const fail=(why)=>{if(my.done)return;my.done=true;glClose();
-  if(why==='key'){GL.fail=2;toast(side,'glKey')}else{GL.fail++;toast(side,'glFail')}
+ const fail=(why,msg)=>{if(my.done)return;my.done=true;glClose();
+  if(why==='key'){GL.fail=2;GL.err=glWhy(msg);toast(side,ME==='tr'&&GL.err?'Google canlı çeviri açılmadı: '+GL.err:'glKey');gState()}else{GL.fail++;toast(side,'glFail')}
   if(live===my){live=null;GL.skip=true;const t=my.text.trim();if(t){render();send(side,t)}else startListen(side);GL.skip=false}};
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
@@ -907,18 +910,18 @@ async function glStart(side){
   ctx.createMediaStreamSource(stream).connect(node);node.connect(mute);mute.connect(ctx.destination);
   const ws=new WebSocket(glUrl());GL.ws=ws;
   const st=setTimeout(()=>{if(!GL.ready)fail('timeout')},7000);
-  ws.onopen=()=>ws.send(JSON.stringify({setup:{model:'models/gemini-3.5-live-translate-preview',generationConfig:{responseModalities:['AUDIO'],inputAudioTranscription:{},outputAudioTranscription:{},translationConfig:{targetLanguageCode:glCode(tgt),echoTargetLanguage:false}}}}));
+  ws.onopen=()=>ws.send(JSON.stringify(glSetup(tgt)));
   ws.onmessage=async e=>{
    let t=e.data;if(t instanceof Blob)t=await t.text();else if(t instanceof ArrayBuffer)t=new TextDecoder().decode(t);
    let o;try{o=JSON.parse(t)}catch(_){return}
    if(o.setupComplete){clearTimeout(st);GL.ready=true;const q=GL.q.splice(0);q.forEach(b=>ws.send(JSON.stringify({realtimeInput:{audio:{data:ab64(b),mimeType:'audio/pcm;rate=16000'}}})));return}
-   if(o.error){fail(/key|auth|permission/i.test(JSON.stringify(o.error))?'key':'error');return}
+   if(o.error){fail(GL.ready?'error':'key',o.error.message||JSON.stringify(o.error));return}
    const sc=o.serverContent;if(!sc)return;
    if(sc.inputTranscription&&sc.inputTranscription.text&&!my.stopping){my.text+=sc.inputTranscription.text;if(live===my)bump()}
    if(sc.outputTranscription&&sc.outputTranscription.text){my.out+=sc.outputTranscription.text;GL.lastOut=Date.now();render()}
    if(sc.modelTurn&&sc.modelTurn.parts)for(const p of sc.modelTurn.parts)if(p.inlineData&&p.inlineData.data){GL.lastOut=Date.now();if(!my.mute){speakingLang=tgt;glPlay(p.inlineData.data)}}
   };
-  ws.onclose=e=>{if(!GL.ready&&!my.done)fail(/key|auth|permission/i.test(e.reason||'')||e.code===1008||e.code===1007?'key':'closed')};
+  ws.onclose=e=>{if(!GL.ready&&!my.done)fail(e.reason||e.code===1008||e.code===1007?'key':'closed',(e.reason||'')+' [kod '+e.code+']')};
   node.port.onmessage=e=>{if(my.stopping||my.done)return;if(GL.ready&&ws.readyState===1)ws.send(JSON.stringify({realtimeInput:{audio:{data:ab64(e.data),mimeType:'audio/pcm;rate=16000'}}}));else if(GL.q.length<60)GL.q.push(e.data)};
  }catch(e){fail('mic')}
 }
@@ -1011,7 +1014,7 @@ function releaseMic(){
 }
 function cancelRelease(){clearTimeout(relT);if(releaser){const k=releaser;releaser=null;k.onend=k.onstart=k.onaudiostart=null;try{k.abort()}catch(e){}}}
 let toastT={};
-function toast(side,key){const el=$('#toast-'+side);if(!el)return;const T=L[lang(side)];el.textContent=T[key]||key;el.hidden=false;clearTimeout(toastT[side]);toastT[side]=setTimeout(()=>{el.hidden=true},3500)}
+function toast(side,key){const el=$('#toast-'+side);if(!el)return;const T=L[lang(side)];el.textContent=T[key]||key;el.hidden=false;clearTimeout(toastT[side]);toastT[side]=setTimeout(()=>{el.hidden=true},Math.max(3500,el.textContent.length*70))}
 function stopListen(){
  clearTimeout(silT);clearTimeout(maxT);if(!live)return;
  if(live.eng==='g'){glStop();return}
@@ -1167,8 +1170,27 @@ let clrT=0;$('#bClr').onclick=function(){
    who opens the old link later), the conversation goes to history and a fresh QR code is made for the next person */
 $('#bShare').onclick=shareLink;
 /* saving the key: empty switches Google live translation off */
-function gState(){const e=$('#gState');if(!e)return;e.textContent=GL.key?(GL.fail>=2?'Anahtar çalışmadı, normal çeviri kullanılıyor.':'Açık: yüz yüze konuşmada Google canlı çeviri kullanılıyor.'):'Kapalı: normal çeviri kullanılıyor.';$('#gKey').value=GL.key?'••••••••'+GL.key.slice(-4):''}
-$('#gSave').onclick=()=>{const v=$('#gKey').value.trim();if(v.startsWith('••'))return;GL.key=v;GL.fail=0;save('tercuman.gkey',v);gState()};
+function gState(){const e=$('#gState');if(!e)return;e.textContent=GL.key?(GL.fail>=2?'Çalışmadı, normal çeviri kullanılıyor.'+(GL.err?' Sebep: '+GL.err:''):'Açık: yüz yüze konuşmada Google canlı çeviri kullanılıyor.'):'Kapalı: normal çeviri kullanılıyor.';$('#gKey').value=GL.key?'••••••••'+GL.key.slice(-4):''}
+$('#gSave').onclick=()=>{const v=$('#gKey').value.replace(/\s+/g,'');if(v.startsWith('••'))return;GL.key=v;GL.fail=0;GL.err='';save('tercuman.gkey',v);gState();if(v)glTest()};
+/* asks Google directly: is the key valid, does it see the model, does a live session open */
+async function glTest(){
+ const e=$('#gState');if(!GL.key){gState();return}
+ const v=$('#gKey').value.replace(/\s+/g,'');if(v&&!v.startsWith('••')&&v!==GL.key){GL.key=v;save('tercuman.gkey',v)}
+ e.textContent='Google ile deneniyor…';
+ const bad=m=>{GL.fail=2;GL.err=glWhy(m);gState()};
+ try{const x=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-live-translate-preview?key='+encodeURIComponent(GL.key));
+  if(!x.ok){let j={};try{j=await x.json()}catch(_){}return bad((j.error&&(j.error.message||j.error.status))||('HTTP '+x.status))}
+ }catch(_){/* the plain request may be blocked, the live socket is the real test */}
+ const r=await new Promise(res=>{let done=false,ws;const fin=v=>{if(done)return;done=true;clearTimeout(t);try{ws.close()}catch(_){}res(v)};
+  const t=setTimeout(()=>fin('Google 10 saniyede cevap vermedi.'),10000);
+  try{ws=new WebSocket(glUrl())}catch(err){fin(String(err));return}
+  ws.onopen=()=>ws.send(JSON.stringify(glSetup('en')));
+  ws.onmessage=async ev=>{let s=ev.data;if(s instanceof Blob)s=await s.text();let o;try{o=JSON.parse(s)}catch(_){return}if(o.setupComplete)fin(true);else if(o.error)fin(o.error.message||JSON.stringify(o.error))};
+  ws.onclose=ev=>fin((ev.reason||'Bağlantı kapandı')+' [kod '+ev.code+']');
+ });
+ if(r===true){GL.fail=0;GL.err='';e.textContent='Çalışıyor. Yüz yüze konuşmada Google canlı çeviri kullanılacak.'}else bad(r);
+}
+$('#gTest').onclick=glTest;
 $('#gKey').onfocus=e=>{if(e.target.value.startsWith('••'))e.target.value=''};
 gState();
 let endT=0;$('#bEnd').onclick=function(){
@@ -2226,7 +2248,7 @@ $('#chFile').onchange=async e=>{
 $('#chForm').onsubmit=e=>{e.preventDefault();const i=$('#chIn'),v=i.value;i.value='';chSend(v)};
 
 if(window.__test)window.__app={CH,chReconnect,webTr,speak,state:()=>({live:!!live,rec:!!rec,nativeOK,dict:!!dict})};
-const APP_VERSION='2.1.0';
+const APP_VERSION='2.1.1';
 $('#ver').textContent='v'+APP_VERSION;$('#cver').textContent='v'+APP_VERSION;$('#ver2').textContent='Sürüm '+APP_VERSION;if(voiceUsed)voiceNote(voiceUsed);
 function netState(){$('#net').hidden=navigator.onLine!==false}
 window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
