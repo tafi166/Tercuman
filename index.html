@@ -115,6 +115,16 @@ img.fl{object-fit:cover;background:rgba(255,255,255,.25)}
 .gjoin button{min-height:56px;padding:0 34px;border-radius:999px;background:#fff;color:var(--far);font-size:18px;font-weight:800;margin-top:6px}
 #far>.htoast,#tr>.htoast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);width:auto;max-width:86%;margin:0;z-index:4;background:rgba(0,0,0,.78);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;text-align:center;pointer-events:none}
 .htoast[hidden]{display:none}
+.tapme{position:absolute;left:50%;top:50%;width:0;height:0;z-index:6;pointer-events:none}
+.tapme[hidden]{display:none}
+.tapme .hand{position:absolute;left:-30.7px;top:-16px;width:64px;height:64px;fill:#fff;stroke:#1b1b1b;stroke-width:1.1;stroke-linejoin:round;
+ transform-origin:30.7px 16px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:tapHand 2.6s ease-in-out infinite}
+.tapme .tapring{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;border:3px solid #fff;opacity:0;animation:tapRing 2.6s ease-out infinite}
+@keyframes tapHand{0%{transform:translate(64px,84px) rotate(-14deg);opacity:0}12%{opacity:1}38%{transform:translate(2px,6px) rotate(-8deg)}
+ 46%{transform:translate(0,2px) rotate(-8deg) scale(.84)}56%{transform:translate(2px,6px) rotate(-8deg) scale(1)}74%{transform:translate(2px,6px) rotate(-8deg);opacity:1}
+ 92%,100%{transform:translate(48px,70px) rotate(-14deg);opacity:0}}
+@keyframes tapRing{0%,44%{transform:scale(.7);opacity:0}48%{transform:scale(.85);opacity:.95}78%,100%{transform:scale(1.75);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tapme .hand{animation:none;opacity:1;transform:translate(2px,6px) rotate(-8deg)}.tapme .tapring{animation:none}}
 .tipn{align-self:flex-start;max-width:88%;font-size:14px;font-style:italic;opacity:.9;padding:0 6px;margin-top:-2px}
 .hd b{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .hd small{font-size:14px;opacity:.85;flex:1}
@@ -335,7 +345,7 @@ button.ln{display:block;width:100%;text-align:start}
  <section class="half" id="far" lang="hu">
   <div class="bgm" id="bg-far" aria-hidden="true"><div class="orb"><svg class="rt" viewBox="0 0 200 200"><path id="cp-far" fill="none" d="M100,100 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0"/><text text-anchor="middle"><textPath href="#cp-far" startOffset="25%" id="w1-far"></textPath></text><text text-anchor="middle"><textPath href="#cp-far" startOffset="75%" id="w2-far"></textPath></text></svg><span class="ring"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></span></div></div>
   
-  <div class="hd"><button class="lpick" id="lp-far" data-side="far" aria-haspopup="listbox" aria-expanded="false"><span class="flw" id="fg-far"></span><b id="nm-far"></b><svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></button><span class="peer" id="peerFar" hidden></span><button class="gleave" id="gLeave" hidden></button><span class="hmic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></span><svg class="spk" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></div>
+  <div class="hd"><button class="lpick" id="lp-far" data-side="far" aria-haspopup="listbox" aria-expanded="false"><span class="flw" id="fg-far"></span><b id="nm-far"></b><svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></button><span class="peer" id="peerFar" hidden></span><button class="gleave" id="gLeave" hidden></button><span class="hmic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></span><span class="tapme" id="tapme" aria-hidden="true" hidden><i class="tapring"></i><svg class="hand" viewBox="0 0 24 24"><path d="M18.84 15.87l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span><svg class="spk" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></div>
   <div class="ldd" id="dd-far" role="listbox" hidden></div>
   <div class="msgs" id="m-far" aria-live="polite"></div>
   <div class="htoast" id="toast-far" role="status" hidden></div>
@@ -527,6 +537,9 @@ const sideOf=l=>l===ME?'tr':'far';
 const textFor=(m,l)=>m[l]||(l!==ME&&m.far&&m[m.far])||'';
 
 function render(){
+ /* after my first message a hand shows the other person where to tap to answer, until they answer or start speaking */
+ {const ti=msgs.findIndex(m=>m.tip);const show=ROLE!=='guest'&&ti>=0&&!msgs.slice(ti).some(m=>sideOf(m.from)==='far')&&!(live&&live.side==='far');
+  const tm=$('#tapme');if(tm&&tm.hidden===show)tm.hidden=!show}
  for(const s of ['far','tr']){
   const l=lang(s),T=L[l];let h='';
   let lastThem=-1;msgs.forEach((m,i)=>{if(sideOf(m.from)!==s)lastThem=i});
@@ -540,7 +553,7 @@ function render(){
     return o}
    if(m.busy)return `<div class="b them">${DOTS}</div>`;
    if(m.err)return `<div class="b them err">${m.off?T.off:T.err}</div>`;
-   return `<div class="b them${i===lastThem?' last':''}" data-i="${i}"><span>${esc(textFor(m,l))}</span><button class="say" aria-label="▶"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button></div>`+(m.tip&&s==='far'&&ROLE!=='guest'&&L[l].tip?`<div class="tipn">${esc(L[l].tip)}</div>`:'')}).join('');
+   return `<div class="b them${i===lastThem?' last':''}" data-i="${i}"><span>${esc(textFor(m,l))}</span><button class="say" aria-label="▶"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button></div>`}).join('');
   if(live){const t=(live.text+' '+live.partial).trim();h+=live.side===s?`<div class="b me live">${t?esc(t):DOTS}</div>`:`<div class="b them">${DOTS}</div>`}
   if(pending)h+=pending.side===s?`<div class="b me">${esc(pending.text)}</div>`:`<div class="b them">${DOTS}</div>`;
   const el=$('#m-'+s);
@@ -741,7 +754,7 @@ function devSpeak(text,l,done){
 function speakMsg(m){if(prefs.speak&&!m.err){const t=m.from===ME?(m.far||prefs.far):ME;
  /* with the other person on their own phone, each phone reads only what its owner needs to hear */
  if(ROLE==='guest'&&t===ME)return;if(ROLE==='host'&&peerOn()&&t!==ME)return;
-speak(m.tip&&ROLE!=='guest'&&L[t].tip?m[t]+'  '+L[t].tip:m[t],t)}}
+speak(m[t],t)}}
 
 /* ---------- speech in ---------- */
 /* the microphone never stays open on its own: it closes 1.7 s after the last word, or after 6 s if nothing was said */
@@ -1652,7 +1665,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Da
 window.addEventListener('pageshow',e=>{if(e.persisted)freshStart()});
 /* ---------- app version, offline start, connection state ---------- */
 if(window.__test)window.__app={speak,state:()=>({live:!!live,rec:!!rec,nativeOK,dict:!!dict})};
-const APP_VERSION='1.8.6';
+const APP_VERSION='1.8.7';
 $('#ver').textContent='v'+APP_VERSION;$('#cver').textContent='v'+APP_VERSION;$('#ver2').textContent='Sürüm '+APP_VERSION;if(voiceUsed)voiceNote(voiceUsed);
 function netState(){$('#net').hidden=navigator.onLine!==false}
 window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
