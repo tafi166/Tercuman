@@ -906,10 +906,14 @@ async function glStart(side){
   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
   if(live!==my){stream.getTracks().forEach(t=>t.stop());return}
   GL.stream=stream;
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();GL.ctx=ctx;
+  /* the browser itself converts the microphone to 16 kHz with a proper filter; the worklet's own
+     conversion is only the fallback for browsers that refuse a 16 kHz context for a microphone */
+  const AC2=window.AudioContext||window.webkitAudioContext;let ctx,srcN;
+  try{ctx=new AC2({sampleRate:16000});srcN=ctx.createMediaStreamSource(stream)}catch(e){try{ctx&&ctx.close()}catch(_){}ctx=new AC2();srcN=ctx.createMediaStreamSource(stream)}
+  GL.ctx=ctx;try{ctx.resume()}catch(e){}if(window.__test){window.__glrate=ctx.sampleRate;window.__GL=GL}
   await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([GL_WORKLET],{type:'text/javascript'})));
   const node=new AudioWorkletNode(ctx,'pcm16'),mute=ctx.createGain();mute.gain.value=0;
-  ctx.createMediaStreamSource(stream).connect(node);node.connect(mute);mute.connect(ctx.destination);
+  srcN.connect(node);node.connect(mute);mute.connect(ctx.destination);
   const ws=new WebSocket(glUrl());GL.ws=ws;
   const st=setTimeout(()=>{if(!GL.ready)fail('timeout')},7000);
   ws.onopen=()=>ws.send(JSON.stringify(glSetup(tgt)));
@@ -924,7 +928,11 @@ async function glStart(side){
    if(sc.modelTurn&&sc.modelTurn.parts)for(const p of sc.modelTurn.parts)if(p.inlineData&&p.inlineData.data){GL.lastOut=Date.now();if(!my.mute){speakingLang=tgt;glPlay(p.inlineData.data)}}
   };
   ws.onclose=e=>{if(!GL.ready&&!my.done)fail(e.reason||e.code===1008||e.code===1007?'key':'closed',(e.reason||'')+' [kod '+e.code+']')};
-  node.port.onmessage=e=>{if(my.stopping||my.done)return;if(GL.ready&&ws.readyState===1)ws.send(JSON.stringify({realtimeInput:{audio:{data:ab64(e.data),mimeType:'audio/pcm;rate=16000'}}}));else if(GL.q.length<60)GL.q.push(e.data)};
+  /* while the translation is coming out of this phone's speaker the microphone hears it too; that echo
+     made Google translate its own voice and guess wrong languages, so silence is sent in its place */
+  node.port.onmessage=e=>{if(my.stopping||my.done)return;let d=e.data;
+   if(!my.mute&&AC&&GL.pt&&AC.currentTime<GL.pt+.35){d=new ArrayBuffer(d.byteLength);GL.echo=(GL.echo||0)+1}
+   if(GL.ready&&ws.readyState===1)ws.send(JSON.stringify({realtimeInput:{audio:{data:ab64(d),mimeType:'audio/pcm;rate=16000'}}}));else if(GL.q.length<60)GL.q.push(d)};
  }catch(e){fail('mic')}
 }
 /* the person stopped: the microphone closes, the translation still on its way is waited for, then the
@@ -2252,7 +2260,7 @@ $('#chFile').onchange=async e=>{
 $('#chForm').onsubmit=e=>{e.preventDefault();const i=$('#chIn'),v=i.value;i.value='';chSend(v)};
 
 if(window.__test)window.__app={CH,chReconnect,webTr,speak,state:()=>({live:!!live,rec:!!rec,nativeOK,dict:!!dict})};
-const APP_VERSION='2.1.2';
+const APP_VERSION='2.1.3';
 $('#ver').textContent='v'+APP_VERSION;$('#cver').textContent='v'+APP_VERSION;$('#ver2').textContent='Sürüm '+APP_VERSION;if(voiceUsed)voiceNote(voiceUsed);
 function netState(){$('#net').hidden=navigator.onLine!==false}
 window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
