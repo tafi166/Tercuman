@@ -1802,7 +1802,9 @@ function chMake(){
  let o='';try{o=localStorage.getItem('tercuman.broker')||''}catch(e){}
  const cl=mqtt.connect(o||BROKERS[CH.bi],{clientId:'tcc_'+CH.me.id.slice(0,10)+'_'+tabId,keepalive:30,reconnectPeriod:2000,connectTimeout:10000,clean:false,protocolVersion:4,resubscribe:true});
  CH.cl=cl;
- cl.on('connect',()=>{CH.up=true;CH.upAt=Date.now();cl.subscribe(LOBBY+'+',{qos:0});chSubRoom();const q=CH.q.splice(0);q.forEach(x=>cl.publish(x[0],x[1],x[2]));
+ /* after every (re)connect the list is rebuilt from what the server keeps, so a chat that ended while I was
+    disconnected cannot stay in my list */
+ cl.on('connect',()=>{CH.up=true;CH.upAt=Date.now();CH.rooms={};try{cl.unsubscribe(LOBBY+'+')}catch(e){}cl.subscribe(LOBBY+'+',{qos:0});chSubRoom();const q=CH.q.splice(0);q.forEach(x=>cl.publish(x[0],x[1],x[2]));
   if(CH.room&&CH.room.host)chList();if(CH.room&&!CH.room.host&&!CH.room.pending&&!CH.room.closed)chRoomSend({type:'hb',from:CH.me.id});chUI();if(CH.res){CH.res(true);CH.res=null}});
  cl.on('message',(t,p)=>{if(CH.cl===cl)chOnMsg(t,p.toString())});
  const down=()=>{if(CH.cl!==cl)return;if(CH.up){CH.up=false;CH.downAt=Date.now()}chUI();clearTimeout(CH.dnT);CH.dnT=setTimeout(chUI,5200)};
@@ -1825,11 +1827,13 @@ function chReconnect(){
 let chHidAt=0;
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='hidden'){chHidAt=Date.now();return}
- if(CH.cl&&(!CH.up||Date.now()-chHidAt>10000))chReconnect();
+ if(CH.cl&&(!CH.up||(chHidAt&&Date.now()-chHidAt>10000)))chReconnect();chHidAt=0;
 });
 addEventListener('online',()=>{if(CH.cl)chReconnect()});
 addEventListener('pageshow',e=>{if(e.persisted&&CH.cl)chReconnect()});
-function chPub(t,p,o){o=o||{qos:1};if(CH.cl&&CH.up)CH.cl.publish(t,p,o);else CH.q.push([t,p,o])}
+/* while the connection is down, messages wait in a queue; for a listing only the newest state waits,
+   so an old listing can never come out after the chat was ended */
+function chPub(t,p,o){o=o||{qos:1};if(t.startsWith(LOBBY))CH.q=CH.q.filter(x=>x[0]!==t);if(CH.cl&&CH.up)CH.cl.publish(t,p,o);else CH.q.push([t,p,o])}
 function chSubRoom(){const R=CH.room;if(!R||!CH.cl||!CH.up)return;const b=RB(R.id);
  CH.cl.subscribe(R.host?[b+'/m',b+'/req']:[b+'/m',b+'/to/'+CH.me.id],{qos:1})}
 function chUnsub(R){if(!CH.cl)return;const b=RB(R.id);try{CH.cl.unsubscribe([b+'/m',b+'/req',b+'/to/'+CH.me.id])}catch(e){}}
